@@ -1,23 +1,25 @@
-/* Ex Libris — funciona offline: app em cache; bases de ISBN sempre pela rede */
-const V = 'exlibris-v2';
-const SHELL = ['./', './index.html', './app.js', './ficha.js', './xlsx.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+/* Ex Libris v2 — funciona offline: app em cache; bases de ISBN sempre pela rede */
+const V = 'exlibris-v3';
+const SHELL = ['./', './index.html', './app.js', './ficha.js', './covers.js', './xlsx.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const IMG = /m\.media-amazon\.com|covers\.openlibrary\.org|archive\.org|books\.google|googleusercontent\.com|brasilapi|mercadoeditorial/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'exlibris-capas').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    // rede primeiro (pega atualizações), cache se estiver sem internet
     e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(V).then(ca => ca.put(req, c)); return r; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
   } else if (/fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(url.host)) {
-    // fontes e leitores (código de barras / ficha): cache primeiro
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
       if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(V).then(ca => ca.put(req, c)); }
       return res;
     })));
+  } else if (req.destination === 'image' && req.mode === 'no-cors' && IMG.test(url.host)) {
+    // capas: guarda para ver a estante sem internet
+    e.respondWith(caches.open('exlibris-capas').then(ca => ca.match(req).then(r => r || fetch(req).then(res => { if (res.ok || res.type === 'opaque') ca.put(req, res.clone()); return res; }))));
   }
 });

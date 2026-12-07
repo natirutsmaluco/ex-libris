@@ -179,6 +179,6 @@
     return out;
   }
 
-  const api = { ISBN, lookup, parseFicha, invertName, SOURCES };
+  const api = { ISBN, lookup, parseFicha, invertName, SOURCES, fetchJSON };
   if (typeof module !== 'undefined') module.exports = api; else Object.assign(root, api);
 })(typeof window !== 'undefined' ? window : globalThis);
