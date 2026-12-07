@@ -1,0 +1,50 @@
+EX LIBRIS — catálogo pessoal de livros
+=======================================
+
+O que o app faz
+- Lê o código de barras (ISBN) com a câmera do celular, um livro por vez ou vários em sequência ("Cadastro rápido").
+- Busca os dados em três bases públicas ao mesmo tempo: BrasilAPI (CBL / Mercado Editorial), Google Books e Open Library.
+- Se o livro não aparecer em nenhuma: você fotografa a ficha catalográfica (verso da folha de rosto), o app lê o texto e preenche os campos para você conferir.
+- Também aceita ISBN digitado e cadastro à mão.
+- Para cada livro: situação (Lendo, Quero ler, Lido, Consulta, Abandonado), página atual, datas de início e fim, nota de 1 a 5, favorito, comentários, citações com página, tags, releituras (com histórico), formato, onde fica na estante, aquisição e preço, e empréstimos (para quem e desde quando).
+- Painel de leituras: meta do ano, livros lidos por mês, páginas lidas, quem está com seus livros, autores e assuntos mais presentes.
+- Exporta a biblioteca em planilha .xlsx (aba "Biblioteca" com todos os campos e aba "Citações").
+- Backup e restauração em .json (inclui comentários, citações e fotos de capa).
+
+Onde ficam os dados
+Tudo fica guardado no próprio celular, dentro do app. Nada vai para servidor nenhum.
+Faça um backup de vez em quando (Leituras > Fazer backup) e guarde no Drive.
+Se trocar de celular, instale o app no novo aparelho e use "Restaurar backup".
+
+
+COMO COLOCAR NO AR (uma vez só, uns 10 minutos)
+------------------------------------------------
+O app precisa estar num endereço https para a câmera funcionar. O jeito gratuito mais simples é o GitHub Pages.
+
+1. Crie uma conta gratuita em https://github.com (se ainda não tiver).
+2. Clique em "New repository". Nome: ex-libris. Marque "Public". Clique em "Create repository".
+3. Na página do repositório, clique em "uploading an existing file".
+   Arraste TODOS os arquivos desta pasta, incluindo a pasta "icons", e clique em "Commit changes".
+4. Vá em Settings > Pages. Em "Branch", escolha "main" e "/ (root)" e clique em Save.
+5. Espere 1 ou 2 minutos. O endereço vai aparecer no topo da mesma página, algo como:
+   https://SEU-USUARIO.github.io/ex-libris/
+
+Observação: o código do app fica público no GitHub, mas os seus livros não. Eles ficam só no celular.
+
+Alternativa: Netlify (https://app.netlify.com/drop). Crie uma conta gratuita e arraste a pasta inteira para a página.
+
+
+COMO INSTALAR NO ANDROID
+------------------------
+1. Abra o endereço no Chrome do celular.
+2. Toque no menu (três pontinhos) e em "Instalar app" (ou "Adicionar à tela inicial").
+3. O Ex Libris aparece na tela inicial com ícone próprio e abre em tela cheia, como qualquer app.
+4. Na primeira leitura de código de barras, permita o acesso à câmera.
+
+Dicas
+- Código de barras: segure o livro reto, com boa luz, e deixe o código dentro do retângulo. O botão de raio liga a lanterna quando o celular permite.
+- Ficha catalográfica: fotografe só o quadro da ficha, reto e sem sombra. Na primeira vez o leitor baixa o dicionário de português (alguns MB), então use o Wi-Fi.
+- Os livros cadastrados no modo rápido que não forem achados nas bases ficam no filtro "Incompletos". É só abrir e fotografar a ficha.
+- O app funciona sem internet para consultar e editar a estante. A busca de ISBN e a leitura da ficha precisam de conexão.
+
+Para atualizar o app no futuro, substitua os arquivos no repositório do GitHub. Seus dados no celular continuam lá.
