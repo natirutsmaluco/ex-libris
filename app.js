@@ -27,7 +27,8 @@ const FILTERS = [
 ];
 const ORDERS = [['estante', 'Arrumação da estante'], ['recentes', 'Adicionados por último'], ['titulo', 'Título (A–Z)'], ['autor', 'Autor (sobrenome)'], ['ano', 'Ano (mais novo)'], ['nota', 'Melhor avaliados']];
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const PALETTE = ['#d9412f', '#1f1f22', '#2f6fb3', '#e9c46a', '#7a4fd1', '#3a8f5c', '#e07a2f', '#e8e1d0', '#5aa6a8', '#a12d4b', '#8bbf3f', '#e86aa6', '#264653', '#f4f1ea', '#c0392b', '#f4a261', '#6d597a', '#f2c230', '#3d5a80', '#b23a48'];
+const PALETTE = ['#e8604c', '#f2b134', '#4aa3a8', '#2f3b42', '#f4ecdc', '#ef8f6b', '#2f6b7a', '#d8c3a0', '#86bfae', '#c4453a', '#f6d58e', '#5b6c7a', '#e9a8a0', '#8c5a45', '#6e8f4e', '#3d5a80', '#a3546b', '#8a6fb0', '#e48aa8', '#9fb8c9'];
+const LOGO = `<svg class="logo" viewBox="0 0 343.7 100" role="img" aria-label="Ex Libris"><svg width="100" height="100" viewBox="0 0 100 100"><defs><clipPath id="mk"><rect width="100" height="100" rx="24"/></clipPath></defs><g clip-path="url(#mk)"><rect width="100" height="100" rx="24" fill="#1f2a30"/><g transform="translate(0 0) scale(1.0)"><polygon points="34,30 76,72 64,72 34,42" fill="#161f24"/><polygon points="45,38 79,72 70,72 45,47" fill="#161f24"/><polygon points="59,26 105,72 93,72 59,38" fill="#161f24"/><polygon points="73.6,37.2 100,63.6 100,72 82,72 74,64" fill="#161f24"/><polygon points="16,77 84,77 107,100 39,100" fill="#161f24"/><rect x="16" y="72" width="68" height="5" rx="1" fill="#f4ecdc"/><rect x="22" y="30" width="12" height="42" fill="#e8604c"/><rect x="36" y="38" width="9" height="34" fill="#f2b134"/><rect x="47" y="26" width="12" height="46" fill="#f4ecdc"/><rect x="47" y="33" width="12" height="3" fill="#e8604c"/><rect x="47" y="62" width="12" height="2" fill="#4aa3a8"/><rect x="22" y="36" width="12" height="2.5" fill="#f4ecdc" opacity=".9"/><g transform="rotate(20 61 72)"><rect x="61" y="35" width="11" height="37" fill="#4aa3a8"/><rect x="61" y="40" width="11" height="2.5" fill="#f4ecdc"/></g></g></g></svg><g transform="translate(122 72) scale(0.068 -0.068)" fill="currentColor"><path transform="translate(0 0)" d="M285.1373291015625 -12Q208.55133056640625 -12 149.82733154296875 20.189666748046875Q91.10333251953125 52.37933349609375 58.051666259765625 109.94833374023438Q25 167.517333984375 25 243.03466796875Q25 320.7933349609375 57.551666259765625 380.3450012207031Q90.10333251953125 439.89666748046875 148.7066650390625 473.9483337402344Q207.30999755859375 508 285.27532958984375 508Q359.51666259765625 508 416.1716613769531 475.8103332519531Q472.82666015625 443.62066650390625 504.8609924316406 388.3276672363281Q536.8953247070312 333.03466796875 536.8953247070312 262.3453369140625Q536.8953247070312 252.3453369140625 536.5849914550781 239.91433715820312Q536.274658203125 227.48333740234375 534.6539916992188 214.10400390625H123.37799072265625V297.7239990234375H396.79400634765625Q393.79400634765625 343.8973388671875 362.7763366699219 371.4150085449219Q331.7586669921875 398.93267822265625 285.75799560546875 398.93267822265625Q251.44732666015625 398.93267822265625 222.82632446289062 383.65667724609375Q194.205322265625 368.38067626953125 177.60165405273438 337.2080078125Q160.99798583984375 306.03533935546875 160.99798583984375 257.96600341796875V228.72467041015625Q160.99798583984375 189.6893310546875 176.54998779296875 160.79232788085938Q192.10198974609375 131.89532470703125 220.2919921875 116.05032348632812Q248.48199462890625 100.205322265625 283.89599609375 100.205322265625Q319.7586669921875 100.205322265625 344.20733642578125 116.13665771484375Q368.656005859375 132.0679931640625 381.55267333984375 157.9306640625H522.274658203125Q508.0333251953125 110.06866455078125 474.6196594238281 71.58599853515625Q441.20599365234375 33.10333251953125 392.98199462890625 10.551666259765625Q344.75799560546875 -12 285.1373291015625 -12Z"/><path transform="translate(529 0)" d="M5 0 187.55133056640625 248 5 496H153.72198486328125L273.9639892578125 327.34332275390625H277.9639892578125L397.96466064453125 496H546.3073120117188L363.7559814453125 248L546.3073120117188 0H397.96466064453125L277.9639892578125 169.0360107421875H273.9639892578125L153.72198486328125 0Z"/><path transform="translate(1224 0)" d="M45 0V700H182.99798583984375V0Z"/><path transform="translate(1424 0)" d="M40 0V496H177.99798583984375V0Z"/><path transform="translate(1614 0)" d="M354.274658203125 -12Q313.0333251953125 -12 278.7056579589844 0.0Q244.37799072265625 12 217.79165649414062 33.948333740234375Q191.205322265625 55.89666748046875 172.30865478515625 86.93133544921875H168.30865478515625L160.9293212890625 0H45V700H182.99798583984375V432.6199951171875Q207.61865234375 464.27532958984375 250.25665283203125 486.1376647949219Q292.8946533203125 508 350.10198974609375 508Q422.89532470703125 508 475.8436584472656 474.4309997558594Q528.7919921875 440.86199951171875 557.6023254394531 382.3076908842046Q586.4126586914062 323.7533822566905 586.4126586914062 247.82612534110427Q586.4126586914062 172.517333984375 557.6023254394531 113.82766723632812Q528.7919921875 55.13800048828125 476.6668329131737 21.569000244140625Q424.54167363884744 -12 354.274658203125 -12ZM313.79266357421875 101.34332275390625Q353.90861352089723 101.34332275390625 383.815198465359 120.32468252471Q413.7217834098207 139.30604229551375 430.2578948787385 172.16061540083453Q446.79400634765625 205.0151885061553 446.79400634765625 248.9215957179214Q446.79400634765625 292.20733642578125 430.2578948787385 325.2697387695313Q413.7217834098207 358.33214111328124 383.815198465359 377.1150756835938Q353.90861352089723 395.89801025390625 313.79266357421875 395.89801025390625Q274.20599365234375 395.89801025390625 243.774658203125 377.0530090332031Q213.34332275390625 358.2080078125 196.68798828125 325.29572015806684Q180.03265380859375 292.38343250363374 180.03265380859375 248.39838129087937Q180.03265380859375 205.03399658203125 196.68798828125 172.03366088867188Q213.34332275390625 139.0333251953125 243.774658203125 120.18832397460938Q274.20599365234375 101.34332275390625 313.79266357421875 101.34332275390625Z"/><path transform="translate(2197 0)" d="M40 0V496H157.4466552734375L169.170654296875 387.37933349609375H173.170654296875Q195.06732177734375 439.517333984375 221.23965454101562 465.3276672363281Q247.4119873046875 491.13800048828125 281.0843200683594 499.5690002441406Q314.75665283203125 508 356.79132080078125 508V362.27801513671875H319.274658203125Q285.4813232421875 362.27801513671875 258.82598876953125 354.5710144042969Q232.170654296875 346.864013671875 214.34298706054688 330.5880126953125Q196.51531982421875 314.31201171875 187.25665283203125 287.8463439941406Q177.99798583984375 261.38067626953125 177.99798583984375 223.4840087890625V0Z"/><path transform="translate(2531 0)" d="M40 0V496H177.99798583984375V0Z"/><path transform="translate(2721 0)" d="M249.378662109375 -12Q182.9306640625 -12 131.89633178710938 10.051666259765625Q80.86199951171875 32.10333251953125 50.5 70.53433227539062Q20.13800048828125 108.96533203125 15 158.10333251953125H152.51531982421875Q157.27398681640625 140.55133056640625 168.98098754882812 125.1199951171875Q180.68798828125 109.68865966796875 200.42965698242188 100.274658203125Q220.17132568359375 90.86065673828125 247.27532958984375 90.86065673828125Q273.96533203125 90.86065673828125 290.7586669921875 98.25732421875Q307.552001953125 105.65399169921875 315.6383361816406 117.5679931640625Q323.72467041015625 129.48199462890625 323.72467041015625 142.413330078125Q323.72467041015625 160.96533203125 311.5176696777344 171.37933349609375Q299.3106689453125 181.7933349609375 276.0863342285156 189.5693359375Q252.86199951171875 197.3453369140625 221.30999755859375 205.8626708984375Q188.82733154296875 214.8626708984375 155.03433227539062 225.05233764648438Q121.2413330078125 235.24200439453125 93.2586669921875 250.55233764648438Q65.2760009765625 265.8626708984375 48.224334716796875 290.48333740234375Q31.17266845703125 315.10400390625 31.17266845703125 352.3453369140625Q31.17266845703125 395.44866943359375 55.345001220703125 430.8623352050781Q79.517333984375 466.2760009765625 125.29299926757812 487.13800048828125Q171.06866455078125 508 235.378662109375 508Q325.5506591796875 508 379.15399169921875 466.8276672363281Q432.75732421875 425.65533447265625 441.9986572265625 353.517333984375H312.44866943359375Q307.20733642578125 378.138671875 287.15533447265625 391.32867431640625Q267.10333251953125 404.5186767578125 234.99932861328125 404.5186767578125Q200.7919921875 404.5186767578125 182.4986572265625 391.6563415527344Q164.205322265625 378.79400634765625 164.205322265625 360.586669921875Q164.205322265625 346.7933349609375 176.51565551757812 337.2070007324219Q188.82598876953125 327.62066650390625 211.91232299804688 320.60333251953125Q234.9986572265625 313.58599853515625 267.309326171875 304.30999755859375Q321.37799072265625 290.30999755859375 365.0503234863281 274.55133056640625Q408.72265625 258.79266357421875 434.9123229980469 231.29266357421875Q461.10198974609375 203.79266357421875 461.10198974609375 153.06866455078125Q462.10198974609375 105.82733154296875 436.11932373046875 68.46533203125Q410.13665771484375 31.10333251953125 362.67132568359375 9.551666259765625Q315.20599365234375 -12 249.378662109375 -12Z"/><rect x="1464" y="575" width="137.99798583984375" height="185" fill="#e8604c"/><rect x="2571" y="575" width="137.99798583984375" height="170" fill="#f2b134" transform="rotate(-16 2708.9979858398438 575)"/></g></svg>`;
 
 let books = [];
 let prefs = { ui: { q: '', filtro: 'todos', ordem: 'estante', modo: 'estante', cat: '' }, metas: {}, rapido: false, v2: true };
@@ -122,7 +123,13 @@ function tone(h) { // deixa a cor média da capa mais viva, como uma lombada
   const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
   return rgb2hex(f(hh + 1 / 3) * 255, f(hh) * 255, f(hh - 1 / 3) * 255);
 }
-const spineColor = b => b.cor || (b.corAuto && b.corAuto[0] === '#' ? b.corAuto : PALETTE[hue(b.id + (b.titulo || '')) % PALETTE.length]);
+function snap(h) { // aproxima a cor da capa da paleta chapada da estante
+  const [r, g, b] = hex2rgb(h);
+  let best = PALETTE[0], bd = 1e9;
+  for (const c of PALETTE) { const [R, G, B] = hex2rgb(c), rm = (r + R) / 2; const d = (2 + rm / 256) * (r - R) ** 2 + 4 * (g - G) ** 2 + (2 + (255 - rm) / 256) * (b - B) ** 2; if (d < bd) { bd = d; best = c; } }
+  return best;
+}
+const spineColor = b => b.cor || (b.corAuto && b.corAuto[0] === '#' ? snap(b.corAuto) : PALETTE[hue(b.id + (b.titulo || '')) % PALETTE.length]);
 
 function newBook(data = {}) {
   return {
@@ -201,7 +208,7 @@ function pumpColor() {
     const b = colorQ.shift(); colorBusy++;
     Covers.color(b.capa || b.capaUrl).then(async c => {
       colorBusy--; delete b._cq;
-      b.corAuto = c ? tone(c) : 'x';
+      b.corAuto = c ? tone(c) : 'x';  // a cor final é aproximada da paleta em spineColor
       await store.put(b).catch(() => {});
       if (c) $$(`[data-id="${b.id}"]`).forEach(el => { const k = spineColor(b); el.style.setProperty('--c', k); el.style.setProperty('--c2', shade(k, -.28)); el.style.setProperty('--t', textOn(k)); });
       pumpColor();
@@ -254,6 +261,7 @@ function filtered() {
   return list.sort(by[ui.ordem] || cmpEstante);
 }
 function statusLine(b, stars) {
+  if (b.emprestadoPara) return `<span class="st" style="--c:var(--red)"><i></i>Com ${esc(b.emprestadoPara)}</span>`;
   if (b.status === 'lendo' && pct(b)) return `<div class="bar" title="${pct(b)}% lido"><i style="width:${pct(b)}%"></i></div>`;
   const s = ST[b.status] || ST.quero;
   return `<span class="st" style="--c:${s.c}"><i></i>${s.l}</span>${stars && b.nota ? `<div class="stars-s">${'★'.repeat(b.nota)}</div>` : ''}`;
@@ -280,19 +288,54 @@ function spineDims(b, H, k) {
   return { w, h, hs };
 }
 function spineHTML(b, d) {
-  const c = spineColor(b), au = sobrenome(b);
-  const fs = Math.max(8.5, Math.min(12.5, d.w * .36)).toFixed(1);
-  const cls = ['spine', 's' + (d.hs % 6), d.w < 21 ? 'thin' : d.w >= 34 ? 'wide' : '', b.emprestadoPara ? 'away' : '', b.status === 'abandonado' ? 'faded' : ''].join(' ');
-  const inner = b.emprestadoPara
-    ? `<span class="t">com ${esc(b.emprestadoPara)}</span>`
-    : `<span class="m"></span><span class="t">${esc(b.titulo || 'Sem título')}</span>${au ? `<span class="a">${esc(au)}</span>` : ''}`;
-  return `<button class="${cls}" data-id="${b.id}" style="--w:${d.w}px;--h:${d.h}px;--c:${c};--c2:${shade(c, -.28)};--t:${textOn(c)};--fs:${fs}px" aria-label="${esc(b.titulo)}${au ? ', de ' + esc(au) : ''}"><span class="sx">${inner}</span>${b.status === 'lendo' && !b.emprestadoPara ? '<i class="rib"></i>' : ''}${b.favorito ? '<i class="fav"></i>' : ''}</button>`;
+  const c = spineColor(b), au = (b.autores || '').split(/\s*;\s*/).join(', ');
+  const cls = ['spine', 's' + (d.hs % 6), b.emprestadoPara ? 'away' : '', b.status === 'abandonado' ? 'faded' : ''].join(' ');
+  return `<button class="${cls}" data-id="${b.id}" style="--w:${d.w}px;--h:${d.h}px;--c:${c};--c2:${shade(c, -.22)};--l:${lum(c) > .36 ? shade(c, -.3) : shade(c, .55)}" aria-label="${esc(b.titulo)}${au ? ', de ' + esc(au) : ''}">${b.status === 'lendo' && !b.emprestadoPara ? '<i class="rib"></i>' : ''}${b.favorito ? '<i class="fav"></i>' : ''}</button>`;
+}
+/* balãozinho com título e autor ao passar o dedo (ou o mouse) pelas lombadas */
+const tip = (() => {
+  let el = null, timer;
+  return {
+    show(s) {
+      clearTimeout(timer);
+      const b = books.find(x => x.id === s.dataset.id);
+      if (!b) return;
+      if (!el) { el = document.createElement('div'); el.className = 'tip'; el.setAttribute('role', 'tooltip'); document.body.append(el); }
+      el.innerHTML = `<b>${esc(b.titulo || 'Sem título')}</b>${b.autores ? `<span>${esc(b.autores.split(/\s*;\s*/).join(', '))}</span>` : ''}${b.emprestadoPara ? `<span>Emprestado para ${esc(b.emprestadoPara)}</span>` : ''}`;
+      $$('.spine.hot').forEach(x => x !== s && x.classList.remove('hot'));
+      s.classList.add('hot');
+      const r = s.getBoundingClientRect(), w = el.offsetWidth, x = r.left + r.width / 2;
+      const cx = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, x));
+      const below = r.top < el.offsetHeight + 30;
+      el.classList.toggle('below', below);
+      el.style.left = cx + 'px';
+      el.style.top = (below ? r.bottom + 14 : r.top - 22) + 'px';
+      el.style.setProperty('--ax', (x - cx) + 'px');
+    },
+    hide(ms = 0) {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (el) el.remove(); el = null; $$('.spine.hot').forEach(x => x.classList.remove('hot')); }, ms);
+    }
+  };
+})();
+window.addEventListener('scroll', () => tip.hide(), { passive: true });
+function bindShelfTouch(box) {
+  let last = null;
+  box.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') { const s = e.target.closest('.spine'); if (s) tip.show(s); } });
+  box.addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.spine'))) tip.hide(); });
+  box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; const s = e.target.closest('.spine'); last = s; if (s) tip.show(s); });
+  box.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') return;
+    const el = document.elementFromPoint(e.clientX, e.clientY), s = el && el.closest('.spine');
+    if (s && s !== last) { last = s; tip.show(s); if (navigator.vibrate) navigator.vibrate(4); }
+  });
+  ['pointerup', 'pointercancel'].forEach(t => box.addEventListener(t, e => { if (e.pointerType !== 'mouse') { last = null; tip.hide(1400); } }));
 }
 function renderShelf(list, box) {
   const W = box.clientWidth || 360;
   const k = W < 420 ? .84 : W < 640 ? .93 : 1;
   const H = W < 420 ? 150 : 176;
-  const inner = W - 28 - 6;
+  const inner = W - 32 - 6;
   const grouped = prefs.ui.ordem === 'estante';
   const rows = [];
   let row = { items: [], w: 0, tags: [] }, last;
@@ -317,15 +360,15 @@ function renderShelf(list, box) {
       if (!tail && left > 26 && j === r.items.length - 1) s = s.replace('class="spine ', 'class="spine lean ');
       return s;
     }).join('');
-    const tags = r.tags.map(t => `<span class="tag" style="left:${17 + t.x}px">${esc(t.cat)}</span>`).join('');
+    const tags = r.tags.map(t => `<span class="tag" style="left:${9 + t.x}px">${esc(t.cat)}</span>`).join('');
     return `<div class="shelf"><div class="row" style="--rh:${H + 14}px">${items}${tail}</div><div class="plank">${tags}</div></div>`;
   }).join('');
-  box.innerHTML = `<div class="case">${html}<div class="base"><div class="drawer"></div><div class="drawer"></div></div></div><div class="casefoot"><i></i><i></i></div>`;
+  box.innerHTML = `<div class="case">${html}</div>`;
   list.forEach(wantColor);
 }
 
 /* toque numa lombada: o livro "sai" da prateleira */
-function closePeek() { $$('.peek').forEach(p => p.remove()); $$('.spine.up').forEach(s => s.classList.remove('up')); }
+function closePeek() { tip.hide(); $$('.peek').forEach(p => p.remove()); $$('.spine.up').forEach(s => s.classList.remove('up')); }
 function openPeek(el) {
   const b = books.find(x => x.id === el.dataset.id);
   if (!b) return;
@@ -345,19 +388,20 @@ function openPeek(el) {
 document.addEventListener('click', e => { if ($('.peek') && !e.target.closest('.peek,.spine')) closePeek(); });
 
 /* ---------- tela da estante ---------- */
-const EMPTY_ART = `<svg viewBox="0 0 320 210" width="300" role="img" aria-label="Estante vazia" style="max-width:100%">
-  <rect x="14" y="10" width="10" height="200" rx="2" fill="var(--metal)"/><rect x="296" y="10" width="10" height="200" rx="2" fill="var(--metal)"/>
-  <rect x="10" y="96" width="300" height="12" rx="2" fill="var(--wood)"/><rect x="10" y="96" width="300" height="4" fill="var(--wood-top)"/>
-  <rect x="10" y="186" width="300" height="12" rx="2" fill="var(--wood)"/><rect x="10" y="186" width="300" height="4" fill="var(--wood-top)"/>
-  <rect x="40" y="40" width="18" height="56" rx="2" fill="#e2412f"/><rect x="59" y="50" width="14" height="46" rx="2" fill="#2f6fb3"/><rect x="74" y="34" width="22" height="62" rx="2" fill="#e9c46a"/>
-  <rect x="97" y="44" width="12" height="52" rx="2" fill="#1f1f22"/><rect x="104" y="40" width="16" height="56" rx="2" fill="#8bbf3f" transform="rotate(12 120 96)"/>
-  <g transform="translate(232 26)">${DECOR[0].s}</g><g transform="translate(140 136)">${DECOR[7].s}</g>
-  <rect x="236" y="138" width="20" height="48" rx="2" fill="#7a4fd1"/><rect x="257" y="128" width="16" height="58" rx="2" fill="#e86aa6"/></svg>`;
+const EMPTY_ART = `<svg viewBox="0 0 320 200" width="300" role="img" aria-label="Estante vazia" style="max-width:100%;border-radius:28px">
+  <rect width="320" height="200" fill="var(--mint)"/>
+  <polygon points="40,150 280,150 330,200 90,200" fill="var(--mint-sh)"/>
+  <polygon points="86,62 174,150 120,150 86,116" fill="var(--mint-sh)"/><polygon points="132,70 212,150 164,150 132,118" fill="var(--mint-sh)"/>
+  <rect x="62" y="56" width="24" height="94" fill="#e8604c"/><rect x="62" y="66" width="24" height="3" fill="#f4ecdc"/>
+  <rect x="88" y="74" width="18" height="76" fill="#f2b134"/><rect x="108" y="62" width="24" height="88" fill="#f4ecdc"/><rect x="108" y="72" width="24" height="5" fill="#e8604c"/>
+  <rect x="134" y="80" width="16" height="70" fill="#2f3b42"/><g transform="rotate(16 152 150)"><rect x="152" y="70" width="20" height="80" fill="#4aa3a8"/></g>
+  <g transform="translate(222 80)">${DECOR[0].s}</g>
+  <rect x="40" y="150" width="240" height="8" rx="1" fill="var(--shelf)"/></svg>`;
 
 function viewLibrary() {
   const ui = prefs.ui;
   if (!books.length) {
-    app.innerHTML = `<header class="top"><div class="brand"><h1>ex libris<span>.</span></h1></div></header>
+    app.innerHTML = `<header class="top"><div class="brand"><h1 class="vh">Ex Libris</h1>${LOGO}</div></header>
       <div class="empty">${EMPTY_ART}<h2 style="margin-top:14px">Sua estante começa aqui</h2>
       <p class="mute">Aponte a câmera para o código de barras e o livro chega com ficha, capa e lugar certo na prateleira.</p>
       <div class="btns" style="justify-content:center;margin-top:18px"><a class="btn pri" href="#escanear">${icon('barcode')}Escanear o primeiro livro</a>
@@ -367,7 +411,7 @@ function viewLibrary() {
   }
   const counts = Object.fromEntries(FILTERS.map(f => [f.k, books.filter(f.f).length]));
   const cats = catsInUse();
-  app.innerHTML = `<header class="top"><div class="brand"><h1>ex libris<span>.</span></h1><span class="pill">${books.length} ${books.length === 1 ? 'livro' : 'livros'}</span></div>
+  app.innerHTML = `<header class="top"><div class="brand"><h1 class="vh">Ex Libris</h1>${LOGO}<span class="pill">${books.length} ${books.length === 1 ? 'livro' : 'livros'}</span></div>
     <label class="search">${icon('search')}<input id="q" type="search" placeholder="Título, autor, editora, categoria…" value="${esc(ui.q)}" autocomplete="off" aria-label="Buscar na estante"></label>
     <div class="chips" role="group" aria-label="Filtrar">${FILTERS.filter(f => f.k === 'todos' || counts[f.k] || ui.filtro === f.k)
       .map(f => `<button class="chip" data-f="${f.k}" aria-pressed="${ui.filtro === f.k}"${f.c ? ` style="--c:${f.c}"` : ''}>${f.c ? '<i></i>' : ''}${f.l} <b>${counts[f.k]}</b></button>`).join('')}</div></header>
@@ -389,6 +433,7 @@ function viewLibrary() {
   $$('[data-modo]').forEach(bn => bn.onclick = () => { ui.modo = bn.dataset.modo; $$('[data-modo]').forEach(x => x.setAttribute('aria-pressed', x === bn)); renderResults(); savePrefs(); });
   const box = $('#results');
   box.addEventListener('click', e => { const s = e.target.closest('.spine'); if (s) { e.preventDefault(); openPeek(s); } });
+  bindShelfTouch(box);
   let lastW = box.clientWidth;
   const ro = new ResizeObserver(() => { if (!box.isConnected) { ro.disconnect(); return; } if (prefs.ui.modo === 'estante' && Math.abs(box.clientWidth - lastW) > 8) { lastW = box.clientWidth; renderResults(); } });
   ro.observe(box);
