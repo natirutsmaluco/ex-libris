@@ -1,5 +1,5 @@
 /* Ex Libris v2 — funciona offline: app em cache; bases de ISBN sempre pela rede */
-const V = 'exlibris-v6';
+const V = 'exlibris-v7';
 const SHELL = ['./', './index.html', './app.js', './ficha.js', './covers.js', './xlsx.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const IMG = /m\.media-amazon\.com|covers\.openlibrary\.org|archive\.org|books\.google|googleusercontent\.com|brasilapi|mercadoeditorial/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -11,7 +11,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(V).then(ca => ca.put(req, c)); return r; })
+    // sempre confere com o servidor (no-cache = revalida, não baixa de novo o que não mudou)
+    e.respondWith(fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => { if (r.ok) { const c = r.clone(); caches.open(V).then(ca => ca.put(req, c)); } return r; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'))));
   } else if (/fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(url.host)) {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {

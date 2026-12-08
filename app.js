@@ -1308,7 +1308,7 @@ function viewSettings() {
     <p class="small mute" style="margin-top:0">Remove de uma vez todos os ${books.length} livros deste aparelho, com comentários, citações e fotos. Os ajustes continuam.</p>
     <button class="btn danger wide" id="wipe"${books.length ? '' : ' disabled'} style="margin-bottom:14px">${icon('trash')}Apagar todo o catálogo</button>
   </section>
-  <p class="small mute" style="text-align:center">Ex Libris v2.3</p>`;
+  <p class="small mute" style="text-align:center">Ex Libris v2.3.1</p>`;
   $$('[data-cfg]').forEach(el => el.onchange = () => {
     const k = el.dataset.cfg;
     prefs.cfg = { ...cfg(), [k]: el.type === 'checkbox' ? el.checked : el.value };
@@ -1486,6 +1486,23 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
   applyCfg();
   if (/[?&]teste\b/.test(location.search)) window.__teste = { onCode, quickAdd };
   route();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    // procura versão nova ao abrir e sempre que o app volta para a tela
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      const check = () => reg.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      setInterval(check, 30 * 60 * 1000);
+    }).catch(() => {});
+    const had = !!navigator.serviceWorker.controller;
+    let done = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!had || done) return;
+      done = true;
+      if (cam || /^#(novo|editar-|ficha|escanear)/.test(location.hash)) { toast('Nova versão do app pronta. Ela entra na próxima vez que você abrir.', 5000); return; }
+      try { sessionStorage.setItem('exlibrisAtualizado', '1'); } catch (e) {}
+      location.reload();
+    });
+    try { if (sessionStorage.getItem('exlibrisAtualizado')) { sessionStorage.removeItem('exlibrisAtualizado'); setTimeout(() => toast('App atualizado para a versão mais recente.', 3500), 600); } } catch (e) {}
+  }
 })();
 }
