@@ -29,10 +29,17 @@ LAYOUT: coluna de celular, barra flutuante em pílula, cartões arredondados.
   --r:22px;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --wall:#151c20;--paper:#1f282d;--ink:#f1ece2;--mute:#9aa5ad;--line:#2f3a40;--soft:#263137;
   --mint:#1f3a3b;--mint-sh:#18302f;--shelf:#e9e2d3;--metal:#0d1215;--red:#f07560;--red-ink:#1b0c09;
   --sh:0 1px 2px rgb(0 0 0/.4),0 12px 30px -8px rgb(0 0 0/.6);color-scheme:dark}}
+:root[data-theme=dark]{
+  --wall:#151c20;--paper:#1f282d;--ink:#f1ece2;--mute:#9aa5ad;--line:#2f3a40;--soft:#263137;
+  --mint:#1f3a3b;--mint-sh:#18302f;--shelf:#e9e2d3;--metal:#0d1215;--red:#f07560;--red-ink:#1b0c09;
+  --sh:0 1px 2px rgb(0 0 0/.4),0 12px 30px -8px rgb(0 0 0/.6);color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+html[data-texto=grande] body{zoom:1.12}
+html.calm *,html.calm *::before,html.calm *::after{transition:none!important;animation:none!important}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--bot) + 110px)}
@@ -108,6 +115,28 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .tip span{display:block;font-size:13px;opacity:.75;margin-top:2px}
 .tip::after{content:"";position:absolute;left:calc(50% + var(--ax,0px) - 7px);bottom:-6px;width:14px;height:14px;background:inherit;transform:rotate(45deg);border-radius:2px}
 .tip.below{transform:translate(-50%,0)}.tip.below::after{bottom:auto;top:-6px}
+/* câmera dentro do app */
+.cam .frame{border:3px solid rgb(255 255 255/.92);border-radius:10px;box-shadow:0 0 0 100vmax rgb(0 0 0/.5)}
+.cam .frame.capa{width:min(62vw,300px);aspect-ratio:2/3}
+.cam .frame.ficha{width:min(88vw,520px);aspect-ratio:4/3}
+.camhint{margin:0 0 12px;text-align:center;font-size:14px;text-shadow:0 1px 3px #000}
+.shutterrow{display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.shutter{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:var(--red);box-shadow:0 0 0 4px rgb(0 0 0/.25)}
+.shutter:active{transform:scale(.94)}
+.cam .gal{position:relative;overflow:hidden}.cam .gal input{position:absolute;inset:0;opacity:0}
+.flash{position:absolute;inset:0;background:#fff;z-index:9;animation:fl .35s forwards;pointer-events:none}@keyframes fl{to{opacity:0}}
+/* ajustes */
+.set{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border:0}
+.set b{font-weight:600}.set small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.set select.in{min-height:42px;width:auto;max-width:46vw;padding-top:8px;padding-bottom:8px}
+.sw{appearance:none;width:52px;height:32px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:left .2s}
+.sw:checked{background:var(--green)}.sw:checked::after{left:23px}
+.btn.danger{background:#c2382b;color:#fff}
+.batchbar{display:flex;align-items:center;gap:10px;background:rgb(0 0 0/.6);border-radius:18px;padding:10px 14px;font-size:15px}
+.batchbar b{color:#ffd24a}.batchbar button{margin-left:auto;border:0;background:rgb(255 255 255/.18);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--wall)}
 /* capas */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -308,6 +337,8 @@ body.nonav .toast{bottom:calc(var(--bot) + 84px)}
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V8M6 13l6-6 6 6M4 4h16"/></symbol>
   <symbol id="i-img" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m4 16 5-5 4 4 2-2 5 5"/><circle cx="15" cy="8" r="1.6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5"/><circle cx="12" cy="12" r="6.6"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M5 20V6M9 20V4M13 20V7M16.5 20.5 19.8 8.3M3 20.5h18"/></symbol>
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L7 13"/></symbol>
 </svg>
 
@@ -319,8 +350,8 @@ body.nonav .toast{bottom:calc(var(--bot) + 84px)}
   <a href="#painel" data-nav="painel"><svg class="i"><use href="#i-chart"/></svg>Leituras</a>
 </nav>
 
-<input type="file" id="pickCover" accept="image/*" capture="environment" class="hide">
-<input type="file" id="pickBarcode" accept="image/*" capture="environment" class="hide">
+<input type="file" id="pickGallery" accept="image/*" class="hide">
+<input type="file" id="pickBarcode" accept="image/*" class="hide">
 <input type="file" id="pickBackup" accept="application/json,.json" class="hide">
 
 <script src="ficha.js"></script>

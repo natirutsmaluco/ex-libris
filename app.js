@@ -31,7 +31,19 @@ const PALETTE = ['#e8604c', '#f2b134', '#4aa3a8', '#2f3b42', '#f4ecdc', '#ef8f6b
 const LOGO = `<svg class="logo" viewBox="0 0 343.7 100" role="img" aria-label="Ex Libris"><svg width="100" height="100" viewBox="0 0 100 100"><defs><clipPath id="mk"><rect width="100" height="100" rx="24"/></clipPath></defs><g clip-path="url(#mk)"><rect width="100" height="100" rx="24" fill="#1f2a30"/><g transform="translate(0 0) scale(1.0)"><polygon points="34,30 76,72 64,72 34,42" fill="#161f24"/><polygon points="45,38 79,72 70,72 45,47" fill="#161f24"/><polygon points="59,26 105,72 93,72 59,38" fill="#161f24"/><polygon points="73.6,37.2 100,63.6 100,72 82,72 74,64" fill="#161f24"/><polygon points="16,77 84,77 107,100 39,100" fill="#161f24"/><rect x="16" y="72" width="68" height="5" rx="1" fill="#f4ecdc"/><rect x="22" y="30" width="12" height="42" fill="#e8604c"/><rect x="36" y="38" width="9" height="34" fill="#f2b134"/><rect x="47" y="26" width="12" height="46" fill="#f4ecdc"/><rect x="47" y="33" width="12" height="3" fill="#e8604c"/><rect x="47" y="62" width="12" height="2" fill="#4aa3a8"/><rect x="22" y="36" width="12" height="2.5" fill="#f4ecdc" opacity=".9"/><g transform="rotate(20 61 72)"><rect x="61" y="35" width="11" height="37" fill="#4aa3a8"/><rect x="61" y="40" width="11" height="2.5" fill="#f4ecdc"/></g></g></g></svg><g transform="translate(122 72) scale(0.068 -0.068)" fill="currentColor"><path transform="translate(0 0)" d="M285.1373291015625 -12Q208.55133056640625 -12 149.82733154296875 20.189666748046875Q91.10333251953125 52.37933349609375 58.051666259765625 109.94833374023438Q25 167.517333984375 25 243.03466796875Q25 320.7933349609375 57.551666259765625 380.3450012207031Q90.10333251953125 439.89666748046875 148.7066650390625 473.9483337402344Q207.30999755859375 508 285.27532958984375 508Q359.51666259765625 508 416.1716613769531 475.8103332519531Q472.82666015625 443.62066650390625 504.8609924316406 388.3276672363281Q536.8953247070312 333.03466796875 536.8953247070312 262.3453369140625Q536.8953247070312 252.3453369140625 536.5849914550781 239.91433715820312Q536.274658203125 227.48333740234375 534.6539916992188 214.10400390625H123.37799072265625V297.7239990234375H396.79400634765625Q393.79400634765625 343.8973388671875 362.7763366699219 371.4150085449219Q331.7586669921875 398.93267822265625 285.75799560546875 398.93267822265625Q251.44732666015625 398.93267822265625 222.82632446289062 383.65667724609375Q194.205322265625 368.38067626953125 177.60165405273438 337.2080078125Q160.99798583984375 306.03533935546875 160.99798583984375 257.96600341796875V228.72467041015625Q160.99798583984375 189.6893310546875 176.54998779296875 160.79232788085938Q192.10198974609375 131.89532470703125 220.2919921875 116.05032348632812Q248.48199462890625 100.205322265625 283.89599609375 100.205322265625Q319.7586669921875 100.205322265625 344.20733642578125 116.13665771484375Q368.656005859375 132.0679931640625 381.55267333984375 157.9306640625H522.274658203125Q508.0333251953125 110.06866455078125 474.6196594238281 71.58599853515625Q441.20599365234375 33.10333251953125 392.98199462890625 10.551666259765625Q344.75799560546875 -12 285.1373291015625 -12Z"/><path transform="translate(529 0)" d="M5 0 187.55133056640625 248 5 496H153.72198486328125L273.9639892578125 327.34332275390625H277.9639892578125L397.96466064453125 496H546.3073120117188L363.7559814453125 248L546.3073120117188 0H397.96466064453125L277.9639892578125 169.0360107421875H273.9639892578125L153.72198486328125 0Z"/><path transform="translate(1224 0)" d="M45 0V700H182.99798583984375V0Z"/><path transform="translate(1424 0)" d="M40 0V496H177.99798583984375V0Z"/><path transform="translate(1614 0)" d="M354.274658203125 -12Q313.0333251953125 -12 278.7056579589844 0.0Q244.37799072265625 12 217.79165649414062 33.948333740234375Q191.205322265625 55.89666748046875 172.30865478515625 86.93133544921875H168.30865478515625L160.9293212890625 0H45V700H182.99798583984375V432.6199951171875Q207.61865234375 464.27532958984375 250.25665283203125 486.1376647949219Q292.8946533203125 508 350.10198974609375 508Q422.89532470703125 508 475.8436584472656 474.4309997558594Q528.7919921875 440.86199951171875 557.6023254394531 382.3076908842046Q586.4126586914062 323.7533822566905 586.4126586914062 247.82612534110427Q586.4126586914062 172.517333984375 557.6023254394531 113.82766723632812Q528.7919921875 55.13800048828125 476.6668329131737 21.569000244140625Q424.54167363884744 -12 354.274658203125 -12ZM313.79266357421875 101.34332275390625Q353.90861352089723 101.34332275390625 383.815198465359 120.32468252471Q413.7217834098207 139.30604229551375 430.2578948787385 172.16061540083453Q446.79400634765625 205.0151885061553 446.79400634765625 248.9215957179214Q446.79400634765625 292.20733642578125 430.2578948787385 325.2697387695313Q413.7217834098207 358.33214111328124 383.815198465359 377.1150756835938Q353.90861352089723 395.89801025390625 313.79266357421875 395.89801025390625Q274.20599365234375 395.89801025390625 243.774658203125 377.0530090332031Q213.34332275390625 358.2080078125 196.68798828125 325.29572015806684Q180.03265380859375 292.38343250363374 180.03265380859375 248.39838129087937Q180.03265380859375 205.03399658203125 196.68798828125 172.03366088867188Q213.34332275390625 139.0333251953125 243.774658203125 120.18832397460938Q274.20599365234375 101.34332275390625 313.79266357421875 101.34332275390625Z"/><path transform="translate(2197 0)" d="M40 0V496H157.4466552734375L169.170654296875 387.37933349609375H173.170654296875Q195.06732177734375 439.517333984375 221.23965454101562 465.3276672363281Q247.4119873046875 491.13800048828125 281.0843200683594 499.5690002441406Q314.75665283203125 508 356.79132080078125 508V362.27801513671875H319.274658203125Q285.4813232421875 362.27801513671875 258.82598876953125 354.5710144042969Q232.170654296875 346.864013671875 214.34298706054688 330.5880126953125Q196.51531982421875 314.31201171875 187.25665283203125 287.8463439941406Q177.99798583984375 261.38067626953125 177.99798583984375 223.4840087890625V0Z"/><path transform="translate(2531 0)" d="M40 0V496H177.99798583984375V0Z"/><path transform="translate(2721 0)" d="M249.378662109375 -12Q182.9306640625 -12 131.89633178710938 10.051666259765625Q80.86199951171875 32.10333251953125 50.5 70.53433227539062Q20.13800048828125 108.96533203125 15 158.10333251953125H152.51531982421875Q157.27398681640625 140.55133056640625 168.98098754882812 125.1199951171875Q180.68798828125 109.68865966796875 200.42965698242188 100.274658203125Q220.17132568359375 90.86065673828125 247.27532958984375 90.86065673828125Q273.96533203125 90.86065673828125 290.7586669921875 98.25732421875Q307.552001953125 105.65399169921875 315.6383361816406 117.5679931640625Q323.72467041015625 129.48199462890625 323.72467041015625 142.413330078125Q323.72467041015625 160.96533203125 311.5176696777344 171.37933349609375Q299.3106689453125 181.7933349609375 276.0863342285156 189.5693359375Q252.86199951171875 197.3453369140625 221.30999755859375 205.8626708984375Q188.82733154296875 214.8626708984375 155.03433227539062 225.05233764648438Q121.2413330078125 235.24200439453125 93.2586669921875 250.55233764648438Q65.2760009765625 265.8626708984375 48.224334716796875 290.48333740234375Q31.17266845703125 315.10400390625 31.17266845703125 352.3453369140625Q31.17266845703125 395.44866943359375 55.345001220703125 430.8623352050781Q79.517333984375 466.2760009765625 125.29299926757812 487.13800048828125Q171.06866455078125 508 235.378662109375 508Q325.5506591796875 508 379.15399169921875 466.8276672363281Q432.75732421875 425.65533447265625 441.9986572265625 353.517333984375H312.44866943359375Q307.20733642578125 378.138671875 287.15533447265625 391.32867431640625Q267.10333251953125 404.5186767578125 234.99932861328125 404.5186767578125Q200.7919921875 404.5186767578125 182.4986572265625 391.6563415527344Q164.205322265625 378.79400634765625 164.205322265625 360.586669921875Q164.205322265625 346.7933349609375 176.51565551757812 337.2070007324219Q188.82598876953125 327.62066650390625 211.91232299804688 320.60333251953125Q234.9986572265625 313.58599853515625 267.309326171875 304.30999755859375Q321.37799072265625 290.30999755859375 365.0503234863281 274.55133056640625Q408.72265625 258.79266357421875 434.9123229980469 231.29266357421875Q461.10198974609375 203.79266357421875 461.10198974609375 153.06866455078125Q462.10198974609375 105.82733154296875 436.11932373046875 68.46533203125Q410.13665771484375 31.10333251953125 362.67132568359375 9.551666259765625Q315.20599365234375 -12 249.378662109375 -12Z"/><rect x="1464" y="575" width="137.99798583984375" height="185" fill="#e8604c"/><rect x="2571" y="575" width="137.99798583984375" height="170" fill="#f2b134" transform="rotate(-16 2708.9979858398438 575)"/></g></svg>`;
 
 let books = [];
-let prefs = { ui: { q: '', filtro: 'todos', ordem: 'estante', modo: 'estante', cat: '' }, metas: {}, rapido: false, v2: true };
+const CFG0 = { tema: 'auto', texto: 'normal', calmo: false, vibrar: true, decor: true, corLombada: 'paleta', abrirEm: 'ultima',
+  statusPadrao: 'quero', formatoPadrao: 'Físico', capaAuto: true, exigirCapa: true, lembrarBackup: true };
+let prefs = { ui: { q: '', filtro: 'todos', ordem: 'estante', modo: 'estante', cat: '' }, metas: {}, rapido: false, v2: true, cfg: { ...CFG0 }, lastBackup: 0 };
+const cfg = () => prefs.cfg || CFG0;
+let batch = null; // leva do cadastro em massa: { categoria, status, n }
+let backupNag = true;
+function applyCfg() {
+  const r = document.documentElement, c = cfg();
+  if (c.tema === 'auto') r.removeAttribute('data-theme'); else r.dataset.theme = c.tema;
+  r.dataset.texto = c.texto;
+  r.classList.toggle('calm', !!c.calmo || matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+const buzz = ms => { if (cfg().vibrar && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 let draft = null;
 let installEvt = null;
 let libScroll = 0;
@@ -57,6 +69,7 @@ const store = {
     });
   },
   all() { return this.req('books', 'readonly', s => s.getAll()); },
+  clear() { return this.req('books', 'readwrite', s => s.clear()); },
   put(b) { return this.req('books', 'readwrite', s => s.put(clean(b))); },
   del(id) { return this.req('books', 'readwrite', s => s.delete(id)); },
   get(k) { return this.req('kv', 'readonly', s => s.get(k)); },
@@ -129,14 +142,14 @@ function snap(h) { // aproxima a cor da capa da paleta chapada da estante
   for (const c of PALETTE) { const [R, G, B] = hex2rgb(c), rm = (r + R) / 2; const d = (2 + rm / 256) * (r - R) ** 2 + 4 * (g - G) ** 2 + (2 + (255 - rm) / 256) * (b - B) ** 2; if (d < bd) { bd = d; best = c; } }
   return best;
 }
-const spineColor = b => b.cor || (b.corAuto && b.corAuto[0] === '#' ? snap(b.corAuto) : PALETTE[hue(b.id + (b.titulo || '')) % PALETTE.length]);
+const spineColor = b => b.cor || (b.corAuto && b.corAuto[0] === '#' ? (cfg().corLombada === 'capa' ? b.corAuto : snap(b.corAuto)) : PALETTE[hue(b.id + (b.titulo || '')) % PALETTE.length]);
 
 function newBook(data = {}) {
   return {
     id: uid(), isbn: '', titulo: '', subtitulo: '', autores: '', entrada: '', tradutores: '', editora: '', local: '', ano: '',
     edicao: '', paginas: '', idioma: '', serie: '', assuntos: '', cdd: '', cdu: '', sinopse: '', capaUrl: '', capa: '',
     categoria: '', cor: '', corAuto: '',
-    formato: 'Físico', estante: '', status: 'quero', paginaAtual: '', inicio: '', fim: '', nota: 0, favorito: false,
+    formato: cfg().formatoPadrao || 'Físico', estante: '', status: cfg().statusPadrao || 'quero', paginaAtual: '', inicio: '', fim: '', nota: 0, favorito: false,
     releituras: 0, historico: [], tags: '', comentarios: '', citacoes: [], emprestadoPara: '', emprestadoEm: '',
     aquisicaoData: '', aquisicaoOnde: '', preco: '', fonte: '', fichaTexto: '', pendente: false,
     criado: Date.now(), atualizado: Date.now(), ...data
@@ -218,8 +231,9 @@ function pumpColor() {
 
 /* ---------- roteamento ---------- */
 function route() {
-  stopScanner(); closePeek();
+  stopScanner(); closePeek(); closeCamera();
   const h = decodeURIComponent(location.hash.slice(1)) || 'biblioteca';
+  if (h !== 'escanear') batch = null;
   let m;
   if ((m = h.match(/^livro-(.+)$/))) viewBook(m[1]);
   else if ((m = h.match(/^editar-(.+)$/))) viewEdit(books.find(b => b.id === m[1]), true);
@@ -228,8 +242,9 @@ function route() {
   else if (h === 'ficha') viewOcr();
   else if (h === 'novo') viewEdit(draft, false);
   else if (h === 'painel') viewPanel();
+  else if (h === 'ajustes') viewSettings();
   else viewLibrary();
-  const tab = h === 'painel' ? 'painel' : (h === 'biblioteca' || h.startsWith('livro-')) ? 'biblioteca' : '';
+  const tab = h === 'painel' || h === 'ajustes' ? 'painel' : (h === 'biblioteca' || h.startsWith('livro-')) ? 'biblioteca' : '';
   $$('.nav [data-nav]').forEach(a => a.dataset.nav === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const nonav = /^(escanear|novo|ficha|editar-)/.test(h);
   $('.nav').classList.toggle('hide', nonav);
@@ -327,7 +342,7 @@ function bindShelfTouch(box) {
   box.addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') return;
     const el = document.elementFromPoint(e.clientX, e.clientY), s = el && el.closest('.spine');
-    if (s && s !== last) { last = s; tip.show(s); if (navigator.vibrate) navigator.vibrate(4); }
+    if (s && s !== last) { last = s; tip.show(s); buzz(4); }
   });
   ['pointerup', 'pointercancel'].forEach(t => box.addEventListener(t, e => { if (e.pointerType !== 'mouse') { last = null; tip.hide(1400); } }));
 }
@@ -353,7 +368,7 @@ function renderShelf(list, box) {
     const left = inner - r.w;
     let tail = '';
     const fits = DECOR.filter(o => o.w + 10 <= left);
-    if (fits.length && left >= 56) tail = decorSVG(fits[hue(i + (r.items.find(x => x.b) || {}).b.id) % fits.length]);
+    if (cfg().decor && fits.length && left >= 56) tail = decorSVG(fits[hue(i + (r.items.find(x => x.b) || {}).b.id) % fits.length]);
     const items = r.items.map((it, j) => {
       if (it.end) return '<span class="bookend" aria-hidden="true"></span>';
       let s = spineHTML(it.b, it.d);
@@ -401,7 +416,7 @@ const EMPTY_ART = `<svg viewBox="0 0 320 200" width="300" role="img" aria-label=
 function viewLibrary() {
   const ui = prefs.ui;
   if (!books.length) {
-    app.innerHTML = `<header class="top"><div class="brand"><h1 class="vh">Ex Libris</h1>${LOGO}</div></header>
+    app.innerHTML = `<header class="top"><div class="brand"><h1 class="vh">Ex Libris</h1>${LOGO}<a class="iconbtn" href="#ajustes" aria-label="Ajustes">${icon('gear')}</a></div></header>
       <div class="empty">${EMPTY_ART}<h2 style="margin-top:14px">Sua estante começa aqui</h2>
       <p class="mute">Aponte a câmera para o código de barras e o livro chega com ficha, capa e lugar certo na prateleira.</p>
       <div class="btns" style="justify-content:center;margin-top:18px"><a class="btn pri" href="#escanear">${icon('barcode')}Escanear o primeiro livro</a>
@@ -411,7 +426,7 @@ function viewLibrary() {
   }
   const counts = Object.fromEntries(FILTERS.map(f => [f.k, books.filter(f.f).length]));
   const cats = catsInUse();
-  app.innerHTML = `<header class="top"><div class="brand"><h1 class="vh">Ex Libris</h1>${LOGO}<span class="pill">${books.length} ${books.length === 1 ? 'livro' : 'livros'}</span></div>
+  app.innerHTML = `<header class="top"><div class="brand"><h1 class="vh">Ex Libris</h1>${LOGO}<span style="display:flex;gap:8px;align-items:center"><span class="pill">${books.length} ${books.length === 1 ? 'livro' : 'livros'}</span><a class="iconbtn" href="#ajustes" aria-label="Ajustes">${icon('gear')}</a></span></div>
     <label class="search">${icon('search')}<input id="q" type="search" placeholder="Título, autor, editora, categoria…" value="${esc(ui.q)}" autocomplete="off" aria-label="Buscar na estante"></label>
     <div class="chips" role="group" aria-label="Filtrar">${FILTERS.filter(f => f.k === 'todos' || counts[f.k] || ui.filtro === f.k)
       .map(f => `<button class="chip" data-f="${f.k}" aria-pressed="${ui.filtro === f.k}"${f.c ? ` style="--c:${f.c}"` : ''}>${f.c ? '<i></i>' : ''}${f.l} <b>${counts[f.k]}</b></button>`).join('')}</div></header>
@@ -423,8 +438,9 @@ function viewLibrary() {
       <select class="sel" id="ordem" aria-label="Ordenar">${ORDERS.map(([k, l]) => `<option value="${k}"${ui.ordem === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
       ${cats.length ? `<select class="sel" id="catSel" aria-label="Categoria"><option value="">Todas as categorias</option>${cats.map(([c, n]) => `<option value="${esc(c)}"${ui.cat === c ? ' selected' : ''}>${esc(c)} (${n})</option>`).join('')}</select>` : ''}
     </div>
-    <div id="results"></div>`;
+    ${nagHTML()}<div id="results"></div>`;
   renderResults();
+  if ($('#nagBak')) { $('#nagBak').onclick = exportBackup; $('#nagLater').onclick = () => { backupNag = false; $('#nag').remove(); }; }
   let t;
   $('#q').addEventListener('input', e => { ui.q = e.target.value; clearTimeout(t); t = setTimeout(() => { renderResults(); savePrefs(); }, 140); });
   $$('.chip').forEach(c => c.onclick = () => { ui.filtro = c.dataset.f; $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === c)); renderResults(); savePrefs(); });
@@ -463,6 +479,7 @@ function viewAdd() {
   app.innerHTML = `<div class="head"><h2>Adicionar livro</h2></div>
     <div class="opts">
       <a class="opt main" href="#escanear"><span class="ic">${icon('barcode')}</span><b>Escanear o código de barras</b><small>Aponte a câmera para o ISBN. Ficha, capa e categoria vêm sozinhas, e dá para fazer vários em sequência.</small></a>
+      <button class="opt" id="optBatch"><span class="ic">${icon('stack')}</span><b>Cadastro em massa</b><small>Defina antes a categoria e a situação da leva e vá passando os livros pelo leitor, um atrás do outro.</small></button>
       <button class="opt" id="optFicha"><span class="ic">${icon('card')}</span><b>Fotografar a ficha catalográfica</b><small>Para livros sem código de barras ou que não aparecem nas bases. Fica no verso da folha de rosto.</small></button>
       <button class="opt" id="optManual"><span class="ic">${icon('pen')}</span><b>Preencher à mão</b><small>Ficha em branco para você completar.</small></button>
     </div>
@@ -470,17 +487,19 @@ function viewAdd() {
       <div class="isbnbox"><input class="in" id="isbnIn" inputmode="numeric" placeholder="978…" maxlength="20" aria-label="ISBN"><button class="btn ink">Buscar</button></div></label></form>
     <div id="addOut"></div>`;
   $('#optFicha').onclick = () => { draft = newBook(); go('ficha'); };
+  $('#optBatch').onclick = async () => { const r = await batchSheet(); if (r) { batch = { ...r, n: 0 }; prefs.rapido = true; savePrefs(); go('escanear'); } };
   $('#optManual').onclick = () => { draft = newBook(); go('novo'); };
   $('#isbnForm').onsubmit = e => { e.preventDefault(); findIsbn($('#isbnIn').value, $('#addOut')); };
 }
 
 async function enrich(isbn, say) {
+  if (!cfg().capaAuto) say = say || (() => {});
   say(`Procurando ${isbn} na BrasilAPI, no Google Books e na Open Library…`);
   const offline = navigator.onLine === false;
   const data = offline ? null : await lookup(isbn).catch(() => null);
   if (data && data.sinopse) data.sinopse = stripTags(data.sinopse);
   const b = newBook({ ...(data || {}), isbn });
-  if (!offline) {
+  if (!offline && cfg().capaAuto) {
     say('Procurando a capa da mesma edição…');
     const c = await withTimeout(Covers.best(b).catch(() => null), 14000);
     b.capaUrl = c ? c.url : '';
@@ -506,7 +525,7 @@ async function findIsbn(raw, out) {
 }
 
 /* ---------- scanner ---------- */
-const scan = { stream: null, timer: null, reader: null, busy: false, last: '', lastT: 0, lastBad: '' };
+const scan = { stream: null, timer: null, reader: null, busy: false, last: '', lastT: 0, lastBad: '', logs: [] };
 function stopScanner() {
   clearTimeout(scan.timer);
   try { scan.reader && scan.reader.reset(); } catch (e) {}
@@ -515,9 +534,44 @@ function stopScanner() {
 }
 function scanMsg(t) { const m = $('#scanMsg'); if (m) m.textContent = t; }
 function scanLog(t) {
+  scan.logs.unshift(t); scan.logs.length = Math.min(scan.logs.length, 4);
   const l = $('#scanLog'); if (!l) return;
   const d = document.createElement('div'); d.textContent = t; l.prepend(d);
   while (l.children.length > 4) l.lastChild.remove();
+}
+function batchSheet() {
+  return new Promise(res => {
+    const cats = catsInUse().map(c => c[0]);
+    let sel = batch ? batch.categoria : '';
+    const s = document.createElement('div');
+    s.className = 'sheet';
+    s.innerHTML = `<div role="dialog" aria-modal="true"><h3>Cadastro em massa</h3>
+      <p>Quer definir a categoria dos livros que você vai cadastrar agora?</p>
+      ${cats.length ? `<div class="catchips" id="bcats">${cats.map(c => `<button class="chip${c === sel ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+      <div class="newcat"><input class="in" id="bnew" placeholder="${cats.length ? 'Ou crie uma nova categoria' : 'Nome da categoria'}" style="min-height:46px"></div>
+      <label class="f" style="margin-top:14px"><span>Situação desses livros</span><select class="in" id="bst">${STATUS.map(x => `<option value="${x.k}"${x.k === ((batch && batch.status) || cfg().statusPadrao) ? ' selected' : ''}>${x.l}</option>`).join('')}</select></label>
+      <div class="btns" style="flex-direction:column">
+        <button class="btn pri wide" data-k="ok" id="bok">Escolha uma categoria</button>
+        <button class="btn wide" data-k="auto">Não definir: sugerir para cada livro</button>
+        <button class="btn ghost wide" data-k="cancel">Cancelar</button></div></div>`;
+    document.body.append(s);
+    const ok = $('#bok', s), inp = $('#bnew', s);
+    const upd = () => { const c = inp.value.trim() || sel; ok.disabled = !c; ok.textContent = c ? `Começar com “${c}”` : 'Escolha uma categoria'; };
+    upd();
+    inp.oninput = () => { if (inp.value.trim()) { sel = ''; $$('#bcats .chip', s).forEach(x => x.classList.remove('on')); } upd(); };
+    s.addEventListener('click', e => {
+      const ch = e.target.closest('[data-c]');
+      if (ch) { sel = ch.dataset.c; inp.value = ''; $$('#bcats .chip', s).forEach(x => x.classList.toggle('on', x === ch)); upd(); return; }
+      const k = e.target.closest('[data-k]');
+      const key = k ? k.dataset.k : e.target === s ? 'cancel' : null;
+      if (!key) return;
+      const status = $('#bst', s).value;
+      s.remove();
+      if (key === 'ok') res({ categoria: inp.value.trim() || sel, status });
+      else if (key === 'auto') res({ categoria: '', status });
+      else res(null);
+    });
+  });
 }
 function viewScan() {
   app.innerHTML = `<section class="scan" aria-label="Leitor de código de barras">
@@ -526,13 +580,19 @@ function viewScan() {
     <div class="bar1"><button class="iconbtn" id="scanBack" aria-label="Voltar">${icon('back')}</button>
       <div class="msg" id="scanMsg">Abrindo a câmera…</div>
       <button class="iconbtn hide" id="torch" aria-pressed="false" aria-label="Lanterna">${icon('bolt')}</button></div>
-    <div class="bar2"><div class="log" id="scanLog"></div>
-      <label class="toggle"><input type="checkbox" id="quick"${prefs.rapido ? ' checked' : ''}><span><b>Cadastro rápido</b><br><small>salva direto como “Quero ler” e já lê o próximo</small></span></label>
-      <div class="btns"><button class="btn" id="scanPhoto">${icon('cam')}Usar uma foto</button><button class="btn" id="scanType">Digitar ISBN</button></div></div>
+    <div class="bar2"><div class="log" id="scanLog">${scan.logs.map(t => `<div>${esc(t)}</div>`).join('')}</div>
+      ${batch ? `<div class="batchbar"><span>Leva: <b>${esc(batch.categoria || 'categoria sugerida')}</b> · ${ST[batch.status].l}<br><small>${batch.n} ${batch.n === 1 ? 'livro' : 'livros'} nesta leva</small></span><button id="batchEdit">Trocar</button></div>` : ''}
+      <label class="toggle"><input type="checkbox" id="quick"${prefs.rapido ? ' checked' : ''}><span><b>Cadastro em massa</b><br><small>salva direto e já lê o próximo livro</small></span></label>
+      <div class="btns"><button class="btn" id="scanPhoto">${icon('img')}Foto da galeria</button><button class="btn" id="scanType">Digitar ISBN</button></div></div>
   </section>`;
   $('#scanBack').onclick = () => history.length > 1 ? history.back() : go('adicionar');
   $('#scanType').onclick = () => go('adicionar');
-  $('#quick').onchange = e => { prefs.rapido = e.target.checked; savePrefs(); };
+  $('#quick').onchange = async e => {
+    prefs.rapido = e.target.checked; savePrefs();
+    if (prefs.rapido && !batch) { scan.busy = true; const r = await batchSheet(); scan.busy = false; if (r) { batch = { ...r, n: 0 }; viewScan(); } else { prefs.rapido = false; e.target.checked = false; savePrefs(); } }
+    if (!prefs.rapido && batch) { batch = null; viewScan(); }
+  };
+  if ($('#batchEdit')) $('#batchEdit').onclick = async () => { scan.busy = true; const r = await batchSheet(); scan.busy = false; if (r) { batch = { ...r, n: batch ? batch.n : 0 }; viewScan(); } };
   $('#scanPhoto').onclick = () => { stopScanner(); $('#pickBarcode').click(); };
   $('#torch').onclick = async e => {
     const tr = scan.stream && scan.stream.getVideoTracks()[0];
@@ -543,7 +603,7 @@ function viewScan() {
 }
 async function startScanner() {
   const video = $('#vid');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scanMsg('Este navegador não abre a câmera aqui. Use “Usar uma foto”.'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scanMsg('Este navegador não abre a câmera aqui. Use “Foto da galeria”.'); return; }
   try {
     let detector = null;
     if ('BarcodeDetector' in window) {
@@ -579,7 +639,7 @@ async function startScanner() {
     const caps = tr && tr.getCapabilities ? tr.getCapabilities() : {};
     if (caps.torch) $('#torch').classList.remove('hide');
   } catch (e) {
-    scanMsg(e && e.name === 'NotAllowedError' ? 'Sem permissão para a câmera. Libere nas configurações do site ou use “Usar uma foto”.' : 'Não consegui abrir a câmera. Use “Usar uma foto” ou digite o ISBN.');
+    scanMsg(e && e.name === 'NotAllowedError' ? 'Sem permissão para a câmera. Libere nas configurações do site ou use “Foto da galeria”.' : 'Não consegui abrir a câmera. Use “Foto da galeria” ou digite o ISBN.');
   }
 }
 async function onCode(code) {
@@ -590,7 +650,7 @@ async function onCode(code) {
   }
   if (scan.busy || (isbn === scan.last && Date.now() - scan.lastT < 5000)) return;
   scan.busy = true; scan.last = isbn; scan.lastT = Date.now();
-  if (navigator.vibrate) navigator.vibrate(70);
+  buzz(70);
   if ($('#quick') && $('#quick').checked) {
     await quickAdd(isbn);
     scan.busy = false;
@@ -605,8 +665,27 @@ async function quickAdd(isbn) {
   if (dup) { scanLog('Já estava na estante: ' + dup.titulo); scanMsg('Aponte para o próximo'); return; }
   const b = await enrich(isbn, scanMsg);
   if (!b._found) { b.titulo = 'ISBN ' + isbn; b.pendente = true; }
+  if (batch) { if (batch.categoria) b.categoria = batch.categoria; b.status = batch.status; }
+  if (cfg().exigirCapa && !b.capa && !b.capaUrl) {
+    // sem capa nas bases: a leva pausa até a foto
+    stopScanner();
+    let r = null;
+    for (;;) {
+      r = await photoCover(b);
+      if (r) break;
+      const k = await ask(`<h3>Sem a capa, “${esc(b.titulo)}” não entra</h3><p>Tire a foto da capa para seguir com a leva.</p>`, [['foto', 'Fotografar a capa', 'pri'], ['gal', 'Escolher da galeria'], ['pular', 'Pular este livro', 'ghost']]);
+      if (k === 'gal') { const f = await pickGallery(); if (f) { r = { data: await shrink(f, 620) }; break; } }
+      if (k === 'pular') break;
+    }
+    if (!r) { scanLog('Pulado: ' + b.titulo); if (location.hash === '#escanear') viewScan(); return; }
+    applyCover(b, r);
+  }
+  for (const k of Object.keys(b)) if (k.startsWith('_') && k !== '_found') delete b[k];
   await save(b);
-  scanLog(b._found ? `Salvo: ${b.titulo}${b.capaUrl ? '' : ' (sem capa)'}${b.categoria ? ' · ' + b.categoria : ''}` : `ISBN ${isbn} salvo sem dados. Complete depois em “Incompletos”.`);
+  if (batch) batch.n++;
+  scanLog(b._found ? `Salvo: ${b.titulo}${b.categoria ? ' · ' + b.categoria : ''}` : `ISBN ${isbn} salvo com a foto da capa. Complete os dados depois em “Incompletos”.`);
+  if (location.hash === '#escanear' && !scan.stream) { viewScan(); return; }
+  if (batch && $('.batchbar small')) $('.batchbar small').textContent = `${batch.n} ${batch.n === 1 ? 'livro' : 'livros'} nesta leva`;
   scanMsg('Aponte para o próximo');
 }
 $('#pickBarcode').addEventListener('change', async e => {
@@ -621,7 +700,7 @@ async function decodeImage(file) {
   if ('BarcodeDetector' in window) {
     try {
       const det = new BarcodeDetector({ formats: ['ean_13', 'upc_a'] });
-      const r = await det.detect(await createImageBitmap(file));
+      const r = await det.detect(await fileToCanvas(file, 1600));
       const hit = r.map(c => c.rawValue).find(v => ISBN.normalize(v));
       if (hit) return hit;
     } catch (e) {}
@@ -642,16 +721,17 @@ function viewOcr() {
     ${nf ? `<div class="note warn">O ISBN ${esc(draft.isbn)} não apareceu nas bases públicas. Vamos ler a ficha impressa no próprio livro.</div>` : ''}
     <p class="mute">A ficha costuma ficar no verso da folha de rosto (a página com o título). Fotografe só o quadro da ficha, reto, com boa luz e sem sombra.</p>
     <div class="btns" style="flex-direction:column">
-      <label class="btn pri wide filebtn">${icon('cam')}Fotografar a ficha<input type="file" accept="image/*" capture="environment" class="ocrPick"></label>
+      <button class="btn pri wide" id="ocrCam">${icon('cam')}Fotografar a ficha</button>
       <label class="btn wide filebtn">Escolher da galeria<input type="file" accept="image/*" class="ocrPick"></label>
     </div>
     <div id="ocrOut" style="margin-top:16px"></div>`;
   $$('.ocrPick').forEach(i => i.onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) runOcr(f); });
+  $('#ocrCam').onclick = async () => { const c = await cameraCapture({ titulo: 'Foto da ficha', dica: 'Enquadre só o quadro da ficha catalográfica, reto e sem sombra.', modo: 'ficha' }); if (c) runOcr(c); };
 }
-async function prepImage(file) {
-  const bmp = await createImageBitmap(file);
+async function prepImage(src) {
+  const bmp = src instanceof HTMLCanvasElement ? src : await fileToCanvas(src, 2200);
   const long = Math.max(bmp.width, bmp.height);
-  const k = long > 2200 ? 2200 / long : long < 1300 ? 1300 / long : 1;
+  const k = long < 1300 ? 1300 / long : 1;
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   const ctx = c.getContext('2d', { willReadFrequently: true });
@@ -667,7 +747,7 @@ async function prepImage(file) {
 }
 async function runOcr(file) {
   const out = $('#ocrOut');
-  const url = URL.createObjectURL(file);
+  const url = file instanceof HTMLCanvasElement ? file.toDataURL('image/jpeg', .7) : URL.createObjectURL(file);
   out.innerHTML = `<img class="preview" src="${url}" alt="Foto da ficha"><div id="ocrSt" class="small mute">Preparando a imagem…</div><div class="pbar"><i id="ocrP"></i></div>`;
   const st = t => { const e = $('#ocrSt'); if (e) e.textContent = t; };
   const pb = v => { const e = $('#ocrP'); if (e) e.style.width = Math.round(v * 100) + '%'; };
@@ -723,7 +803,7 @@ function showOcrText(text) {
 
 /* ---------- seletor de capa ---------- */
 const TIPO = { edicao: 'Mesma edição', editora: 'Mesma editora', outra: 'Outra edição' };
-function pickCover(b) {
+function pickCover(b, semFoto) {
   return new Promise(res => {
     const s = document.createElement('div');
     s.className = 'sheet';
@@ -733,6 +813,7 @@ function pickCover(b) {
       <div class="cvgrid" id="cvGrid"></div>
       <div class="btns" style="flex-direction:column">
         <button class="btn wide" data-k="foto">${icon('cam')}Fotografar a capa</button>
+        <button class="btn wide" data-k="gal">${icon('img')}Escolher da galeria</button>
         <form id="cvUrlF" class="isbnbox"><input class="in" id="cvUrl" placeholder="Colar link da imagem (https://…)" inputmode="url" style="font-family:inherit;letter-spacing:0"><button class="btn ink">Usar</button></form>
         <a class="btn wide" href="https://www.google.com/search?tbm=isch&q=${gq}" target="_blank" rel="noopener">${icon('search')}Procurar no Google Imagens</a>
         <p class="small mute" style="margin:0">No Google Imagens, abra a capa da sua edição, toque e segure na imagem, escolha “Copiar endereço da imagem” e cole o link acima.</p>
@@ -744,11 +825,8 @@ function pickCover(b) {
       if (e.target === s) return done(null);
       const k = e.target.closest('[data-k]');
       if (k && k.dataset.k === 'cancel') return done(null);
-      if (k && k.dataset.k === 'foto') {
-        const pick = $('#pickCover');
-        pick.onchange = async ev => { const f = ev.target.files[0]; ev.target.value = ''; if (f) done({ data: await shrink(f, 560) }); };
-        pick.click();
-      }
+      if (k && k.dataset.k === 'foto') { s.style.display = 'none'; photoCover(b).then(r => { if (r) done(r); else s.style.display = ''; }); }
+      if (k && k.dataset.k === 'gal') pickGallery().then(async f => { if (f) done({ data: await shrink(f, 620) }); });
       const c = e.target.closest('[data-url]');
       if (c) done({ url: c.dataset.url });
     });
@@ -769,13 +847,101 @@ function pickCover(b) {
     })();
   });
 }
-async function shrink(file, max) {
-  const bmp = await createImageBitmap(file);
+/* Fotos: o navegador decodifica a imagem já reduzida (resizeWidth), em vez de abrir os 12–50 megapixels inteiros na memória. */
+async function fileToCanvas(file, max) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { resizeWidth: max, resizeQuality: 'high' }); }
+  catch (e) { bmp = await createImageBitmap(file); }
   const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const c = document.createElement('canvas');
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.82);
+  if (bmp.close) bmp.close();
+  return c;
+}
+async function shrink(file, max) { return (await fileToCanvas(file, max)).toDataURL('image/jpeg', 0.82); }
+const toCoverData = c => { const k = Math.min(1, 620 / Math.max(c.width, c.height)); if (k === 1) return c.toDataURL('image/jpeg', .82); const d = document.createElement('canvas'); d.width = Math.round(c.width * k); d.height = Math.round(c.height * k); d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); return d.toDataURL('image/jpeg', .82); };
+function pickGallery() {
+  return new Promise(res => {
+    const i = $('#pickGallery');
+    i.value = '';
+    i.onchange = () => { const f = i.files[0]; i.value = ''; res(f || null); };
+    i.click();
+  });
+}
+/* Câmera dentro do app: não abre o app de câmera do Android, então o Chrome não é fechado por falta de memória. */
+let cam = null;
+function closeCamera() { if (cam) cam.done(null); }
+function cameraCapture({ titulo, dica, modo = 'capa' }) {
+  closeCamera(); stopScanner();
+  return new Promise(resolve => {
+    const el = document.createElement('section');
+    el.className = 'scan cam';
+    el.setAttribute('aria-label', 'Câmera');
+    el.innerHTML = `<video playsinline muted autoplay></video><div class="shade"><div class="frame ${modo}"></div></div>
+      <div class="bar1"><button class="iconbtn" data-k="x" aria-label="Fechar">${icon('back')}</button><div class="msg">${esc(titulo)}</div>
+        <button class="iconbtn hide" data-k="torch" aria-pressed="false" aria-label="Lanterna">${icon('bolt')}</button></div>
+      <div class="bar2"><p class="camhint">${esc(dica)}</p>
+        <div class="shutterrow"><label class="iconbtn gal" aria-label="Escolher da galeria">${icon('img')}<input type="file" accept="image/*"></label>
+        <button class="shutter" data-k="shot" aria-label="Tirar foto"></button><span style="width:46px"></span></div></div>`;
+    document.body.append(el);
+    const video = el.querySelector('video'), msg = el.querySelector('.msg');
+    const done = v => {
+      if (!cam) return;
+      if (cam.stream) cam.stream.getTracks().forEach(t => t.stop());
+      video.srcObject = null; el.remove(); cam = null; resolve(v);
+    };
+    cam = { done, stream: null };
+    const max = modo === 'ficha' ? 2200 : 900;
+    el.querySelector('[data-k=x]').onclick = () => done(null);
+    el.querySelector('.gal input').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) { msg.textContent = 'Preparando a foto…'; done(await fileToCanvas(f, max)); } };
+    el.querySelector('[data-k=torch]').onclick = async e => {
+      const tr = cam && cam.stream && cam.stream.getVideoTracks()[0], b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
+      try { await tr.applyConstraints({ advanced: [{ torch: on }] }); b.setAttribute('aria-pressed', on); } catch (err) {}
+    };
+    el.querySelector('[data-k=shot]').onclick = () => {
+      const vw = video.videoWidth, vh = video.videoHeight;
+      if (!vw) return;
+      const W = el.clientWidth, H = el.clientHeight, sc = Math.max(W / vw, H / vh);
+      const ox = (W - vw * sc) / 2, oy = (H - vh * sc) / 2;
+      const fr = el.querySelector('.frame').getBoundingClientRect(), er = el.getBoundingClientRect();
+      let sx = (fr.left - er.left - ox) / sc, sy = (fr.top - er.top - oy) / sc, sw = fr.width / sc, sh = fr.height / sc;
+      sx = Math.max(0, sx); sy = Math.max(0, sy); sw = Math.min(vw - sx, sw); sh = Math.min(vh - sy, sh);
+      const k = Math.min(1, max / Math.max(sw, sh));
+      const c = document.createElement('canvas');
+      c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+      c.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      const f = document.createElement('div'); f.className = 'flash'; el.append(f);
+      buzz(30);
+      setTimeout(() => done(c), 120);
+    };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg.textContent = 'Sem acesso à câmera aqui. Use a galeria.'; return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: modo === 'ficha' ? 1920 : 1280 }, height: { ideal: modo === 'ficha' ? 1080 : 720 } }, audio: false })
+      .then(async st => {
+        if (!cam) { st.getTracks().forEach(t => t.stop()); return; }
+        cam.stream = st; video.srcObject = st; await video.play().catch(() => {});
+        const tr = st.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
+        if (caps.torch) el.querySelector('[data-k=torch]').classList.remove('hide');
+      })
+      .catch(e => { msg.textContent = e && e.name === 'NotAllowedError' ? 'Sem permissão para a câmera. Libere nas configurações do site ou use a galeria.' : 'Não consegui abrir a câmera. Use a galeria.'; });
+  });
+}
+async function photoCover(b) {
+  const c = await cameraCapture({ titulo: 'Foto da capa', dica: `Enquadre a capa${b && b.titulo ? ' de “' + b.titulo + '”' : ''} dentro do retângulo, reta e com boa luz.`, modo: 'capa' });
+  return c ? { data: toCoverData(c) } : null;
+}
+/* capa obrigatória quando as bases não têm */
+async function requireCover(b) {
+  for (;;) {
+    const k = await ask(`<h3>Falta a capa</h3><p>Não encontrei a capa de “${esc(b.titulo || 'este livro')}” nas bases. Tire uma foto para seguir.</p><p class="small mute">Dá para desligar essa exigência em Ajustes.</p>`,
+      [['foto', icon('cam') + 'Fotografar a capa', 'pri'], ['gal', icon('img') + 'Escolher da galeria'], ['busca', icon('search') + 'Procurar de novo nas bases'], ['cancel', 'Voltar', 'ghost']]);
+    if (k === 'cancel') return null;
+    let r = null;
+    if (k === 'foto') r = await photoCover(b);
+    else if (k === 'gal') { const f = await pickGallery(); if (f) r = { data: await shrink(f, 620) }; }
+    else if (k === 'busca') r = await pickCover(b, true);
+    if (r) return r;
+  }
 }
 function applyCover(b, r) { if (!r) return false; b.capa = r.data || ''; b.capaUrl = r.url || ''; b.corAuto = ''; return true; }
 
@@ -851,9 +1017,7 @@ function viewEdit(src, existing) {
     if (applyCover(b, await pickCover(b))) refresh();
   };
   $('#cvShot').onclick = () => {
-    const pick = $('#pickCover');
-    pick.onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; applyCover(b, { data: await shrink(f, 560) }); refresh(); };
-    pick.click();
+    photoCover(b).then(r => { if (applyCover(b, r)) refresh(); });
   };
   $('#cvDel').onclick = () => { b.capa = ''; b.capaUrl = ''; b.corAuto = ''; refresh(); };
 
@@ -874,6 +1038,11 @@ function viewEdit(src, existing) {
       if (dup && !existing && (await ask(`<h3>Já existe um livro com esse ISBN</h3><p>${esc(dup.titulo)}</p>`, [['ok', 'Salvar como outro exemplar', 'pri'], ['cancel', 'Cancelar']])) !== 'ok') return;
     }
     if (!b.titulo) { toast('O título é obrigatório.'); return; }
+    if (!existing && cfg().exigirCapa && !b.capa && !b.capaUrl) {
+      const r = await requireCover(b);
+      if (!r) { toast('Para salvar, falta a foto da capa.'); return; }
+      applyCover(b, r); refresh();
+    }
     b.pendente = false;
     for (const k of Object.keys(b)) if (k.startsWith('_')) delete b[k];
     await save(b);
@@ -1048,7 +1217,7 @@ function viewPanel() {
   const cats = catsInUse();
   const rank = (title, arr) => arr.length ? `<section class="panel"><h3>${title}</h3><ul class="rank">${arr.map(([k, v]) => `<li><span>${esc(k)}</span><b>${v}</b></li>`).join('')}</ul></section>` : '';
 
-  app.innerHTML = `<header class="top"><div class="brand"><h1>leituras<span>.</span></h1><span class="pill">${y}</span></div></header>
+  app.innerHTML = `<header class="top"><div class="brand"><h1>leituras<span>.</span></h1><span style="display:flex;gap:8px;align-items:center"><span class="pill">${y}</span><a class="iconbtn" href="#ajustes" aria-label="Ajustes">${icon('gear')}</a></span></div></header>
   <section class="goal"><div class="big">${lidosAno.length}<small>/${goal}</small></div>
     <div><b>livros lidos em ${y}</b><div class="bar"><i style="width:${Math.min(100, lidosAno.length / goal * 100)}%"></i></div>
     <label class="small" style="display:flex;align-items:center;gap:8px;margin-top:10px">Meta do ano <input id="goal" inputmode="numeric" value="${goal}" aria-label="Meta de livros no ano"></label></div></section>
@@ -1076,24 +1245,118 @@ function viewPanel() {
   ${emp.length ? `<section class="panel"><h3>Emprestados</h3><ul class="rank">${emp.map(b => `<li><a href="#livro-${b.id}">${esc(b.titulo)}</a><span class="mute">${esc(b.emprestadoPara)}${b.emprestadoEm ? ', ' + fmtDate(b.emprestadoEm) : ''}</span></li>`).join('')}</ul></section>` : ''}
   ${rank('Autores mais presentes', topN(books.map(b => entradaDe(b))))}
   <section class="panel"><h3>Seus dados</h3>
-    <p class="small mute" style="margin-top:0">Os livros ficam guardados neste aparelho. Exporte a planilha quando quiser e faça um backup de vez em quando: ele restaura tudo, inclusive comentários, citações e fotos de capa.</p>
     <div class="btns" style="flex-direction:column">
       <button class="btn pri wide" id="xls"${books.length ? '' : ' disabled'}>${icon('down')}Exportar planilha (.xlsx)</button>
-      <button class="btn wide" id="bak"${books.length ? '' : ' disabled'}>${icon('down')}Fazer backup (.json)</button>
-      <button class="btn wide" id="res">${icon('up')}Restaurar backup</button>
-      ${installEvt ? `<button class="btn ink wide" id="inst">Instalar o app na tela inicial</button>` : ''}
-    </div><p class="small mute" id="persist"></p></section>`;
+      <a class="btn wide" href="#ajustes">${icon('gear')}Backup, apagar e outros ajustes</a>
+    </div></section>`;
 
   $('#goal').onchange = e => { const v = parseInt(e.target.value); if (v > 0) { prefs.metas[y] = v; savePrefs(); viewPanel(); } };
   $('#xls').onclick = exportXlsx;
-  $('#bak').onclick = exportBackup;
-  $('#res').onclick = () => $('#pickBackup').click();
   $$('[data-gocat]').forEach(bt => bt.onclick = () => { Object.assign(prefs.ui, { cat: bt.dataset.gocat, filtro: 'todos', modo: 'estante', ordem: 'estante', q: '' }); savePrefs(); libScroll = 0; go('biblioteca'); });
   if ($('#seeSemCat')) $('#seeSemCat').onclick = () => { Object.assign(prefs.ui, { cat: '', filtro: 'semcat', modo: 'lista', q: '' }); savePrefs(); libScroll = 0; go('biblioteca'); };
   if ($('#autoCat')) $('#autoCat').onclick = autoCatAll;
   if ($('#findCovers')) $('#findCovers').onclick = batchCovers;
-  if ($('#inst')) $('#inst').onclick = async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; viewPanel(); };
-  if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { const e = $('#persist'); if (e) e.textContent = p ? 'Armazenamento protegido: o navegador não apaga estes dados sozinho.' : 'Dica: instale o app para que o navegador proteja os dados guardados.'; });
+}
+function nagHTML() {
+  const due = cfg().lembrarBackup && backupNag && books.length >= 5 && Date.now() - (prefs.lastBackup || 0) > 30 * 864e5;
+  if (!due) return '';
+  return `<div class="note warn" id="nag">${prefs.lastBackup ? 'Seu último backup foi há mais de 30 dias.' : 'Você ainda não fez nenhum backup.'} Os livros ficam só neste aparelho.
+    <div class="btns" style="margin-top:10px"><button class="btn sm ink" id="nagBak">${icon('down')}Fazer backup agora</button><button class="btn sm ghost" id="nagLater">Depois</button></div></div>`;
+}
+
+/* ---------- ajustes ---------- */
+function viewSettings() {
+  const c = cfg();
+  const sel = (k, opts) => `<select class="in" data-cfg="${k}">${opts.map(([v, l]) => `<option value="${v}"${String(c[k]) === String(v) ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+  const sw = k => `<input type="checkbox" class="sw" data-cfg="${k}"${c[k] ? ' checked' : ''} aria-label="${k}">`;
+  const row = (t, d, ctl) => `<label class="set"><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span>${ctl}</label>`;
+  const y = new Date().getFullYear();
+  app.innerHTML = `<div class="head"><a class="iconbtn" href="#painel" aria-label="Voltar">${icon('back')}</a><h2>Ajustes</h2></div>
+  <section class="card"><h3>Aparência</h3>
+    ${row('Tema', 'Automático segue o modo claro ou escuro do celular.', sel('tema', [['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']]))}
+    ${row('Tamanho do texto', '', sel('texto', [['normal', 'Normal'], ['grande', 'Grande']]))}
+    ${row('Reduzir animações', 'Desliga os movimentos das lombadas e das janelas.', sw('calmo'))}
+    ${row('Vibrar ao tocar', 'Vibração leve ao ler um código e ao deslizar pelas lombadas.', sw('vibrar'))}
+  </section>
+  <section class="card"><h3>Estante</h3>
+    ${row('Abrir sempre em', '', sel('abrirEm', [['ultima', 'Último modo usado'], ['estante', 'Estante'], ['grade', 'Capas'], ['lista', 'Lista']]))}
+    ${row('Cor das lombadas', 'Paleta harmônica ou a cor tirada da própria capa.', sel('corLombada', [['paleta', 'Paleta harmônica'], ['capa', 'Cor da capa']]))}
+    ${row('Objetos nas prateleiras', 'Plantinha, câmera e outros enfeites nos espaços vazios.', sw('decor'))}
+  </section>
+  <section class="card"><h3>Cadastro</h3>
+    ${row('Situação dos livros novos', '', sel('statusPadrao', STATUS.map(x => [x.k, x.l])))}
+    ${row('Formato padrão', '', sel('formatoPadrao', [['Físico', 'Físico'], ['E-book', 'E-book'], ['Audiolivro', 'Audiolivro']]))}
+    ${row('Buscar a capa sozinho', 'Procura a capa da mesma edição ao cadastrar.', sw('capaAuto'))}
+    ${row('Exigir foto quando não houver capa', 'O livro só é salvo depois da foto da capa.', sw('exigirCapa'))}
+  </section>
+  <section class="card"><h3>Meta de leitura</h3>
+    ${row('Livros em ' + y, '', `<input class="in" id="metaIn" inputmode="numeric" value="${+prefs.metas[y] || 12}" style="width:90px;text-align:center">`)}
+  </section>
+  <section class="card"><h3>Seus dados</h3>
+    <p class="small mute" style="margin-top:0">Os livros ficam guardados só neste aparelho. O backup restaura tudo, inclusive comentários, citações e fotos de capa.
+      ${prefs.lastBackup ? `Último backup: ${fmtDate(isoOf(prefs.lastBackup))}.` : 'Nenhum backup feito ainda.'}</p>
+    ${row('Lembrar de fazer backup', 'Aviso na estante a cada 30 dias.', sw('lembrarBackup'))}
+    <div class="btns" style="flex-direction:column;margin:12px 0 10px">
+      <button class="btn pri wide" id="bak"${books.length ? '' : ' disabled'}>${icon('down')}Fazer backup (.json)</button>
+      <button class="btn wide" id="xls"${books.length ? '' : ' disabled'}>${icon('down')}Exportar planilha (.xlsx)</button>
+      <button class="btn wide" id="res">${icon('up')}Restaurar backup</button>
+      ${installEvt ? `<button class="btn ink wide" id="inst">Instalar o app na tela inicial</button>` : ''}
+    </div>
+    <p class="small mute" id="persist"></p>
+  </section>
+  <section class="card"><h3>Zona de perigo</h3>
+    <p class="small mute" style="margin-top:0">Remove de uma vez todos os ${books.length} livros deste aparelho, com comentários, citações e fotos. Os ajustes continuam.</p>
+    <button class="btn danger wide" id="wipe"${books.length ? '' : ' disabled'} style="margin-bottom:14px">${icon('trash')}Apagar todo o catálogo</button>
+  </section>
+  <p class="small mute" style="text-align:center">Ex Libris v2.3</p>`;
+  $$('[data-cfg]').forEach(el => el.onchange = () => {
+    const k = el.dataset.cfg;
+    prefs.cfg = { ...cfg(), [k]: el.type === 'checkbox' ? el.checked : el.value };
+    if (k === 'abrirEm' && el.value !== 'ultima') prefs.ui.modo = el.value;
+    if (k === 'lembrarBackup') backupNag = true;
+    savePrefs(); applyCfg(); toast('Ajuste salvo.', 1400);
+  });
+  $('#metaIn').onchange = e => { const v = parseInt(e.target.value); if (v > 0) { prefs.metas[y] = v; savePrefs(); toast('Meta salva.', 1400); } };
+  $('#bak').onclick = exportBackup;
+  $('#xls').onclick = exportXlsx;
+  $('#res').onclick = () => $('#pickBackup').click();
+  $('#wipe').onclick = wipeAll;
+  if ($('#inst')) $('#inst').onclick = async () => { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; viewSettings(); };
+  const pe = $('#persist');
+  Promise.all([navigator.storage && navigator.storage.persisted ? navigator.storage.persisted() : false, navigator.storage && navigator.storage.estimate ? navigator.storage.estimate() : null]).then(([p, est]) => {
+    if (!pe.isConnected) return;
+    const mb = est && est.usage ? ` O app ocupa ${(est.usage / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} MB.` : '';
+    pe.textContent = (p ? 'Armazenamento protegido: o navegador não apaga estes dados sozinho.' : 'Dica: instale o app para que o navegador proteja os dados guardados.') + mb;
+  });
+}
+async function wipeAll() {
+  const n = books.length;
+  if (!n) return;
+  const k = await ask(`<h3>Apagar todo o catálogo?</h3><p>Os ${n} livros saem deste aparelho, com comentários, citações e fotos de capa. Não dá para desfazer.</p>`,
+    [['bak', icon('down') + 'Fazer backup antes', 'ink'], ['go', 'Continuar para apagar', 'danger'], ['cancel', 'Cancelar', 'ghost']]);
+  if (k === 'bak') { await exportBackup(); return; }
+  if (k !== 'go') return;
+  const ok = await new Promise(res => {
+    const s = document.createElement('div');
+    s.className = 'sheet';
+    s.innerHTML = `<div role="dialog" aria-modal="true"><h3>Confirme</h3><p>Digite <b>APAGAR</b> para remover os ${n} livros.</p>
+      <input class="in" id="wipeIn" autocomplete="off" autocapitalize="characters" aria-label="Digite APAGAR">
+      <div class="btns" style="flex-direction:column;margin-top:14px"><button class="btn danger wide" id="wipeGo" disabled>Apagar ${n} livros</button><button class="btn ghost wide" id="wipeNo">Cancelar</button></div></div>`;
+    document.body.append(s);
+    const i = $('#wipeIn', s), g = $('#wipeGo', s);
+    i.oninput = () => { g.disabled = i.value.trim().toUpperCase() !== 'APAGAR'; };
+    g.onclick = () => { s.remove(); res(true); };
+    $('#wipeNo', s).onclick = () => { s.remove(); res(false); };
+    s.addEventListener('click', e => { if (e.target === s) { s.remove(); res(false); } });
+    i.focus();
+  });
+  if (!ok) return;
+  await store.clear();
+  books = [];
+  if (window.caches) caches.delete('exlibris-capas').catch(() => {});
+  libScroll = 0;
+  toast('Catálogo apagado.');
+  go('biblioteca');
 }
 async function autoCatAll() {
   const ex = catsInUse().map(c => c[0]);
@@ -1163,6 +1426,7 @@ async function deliver(blob, name, what) {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
     toast('Arquivo salvo na pasta Downloads.');
   }
+  return k;
 }
 function exportXlsx() {
   const list = estanteOrder();
@@ -1173,9 +1437,10 @@ function exportXlsx() {
   ]);
   deliver(blob, `ex-libris-biblioteca-${today()}.xlsx`, 'Planilha');
 }
-function exportBackup() {
+async function exportBackup() {
   const data = { app: 'ex-libris', versao: 2, exportadoEm: new Date().toISOString(), prefs, books: books.map(clean) };
-  deliver(new Blob([JSON.stringify(data)], { type: 'application/json' }), `ex-libris-backup-${today()}.json`, 'Cópia de segurança');
+  return deliver(new Blob([JSON.stringify(data)], { type: 'application/json' }), `ex-libris-backup-${today()}.json`, 'Cópia de segurança')
+    .then(k => { if (k !== 'cancel') { prefs.lastBackup = Date.now(); backupNag = false; savePrefs(); const n = $('#nag'); if (n) n.remove(); } });
 }
 $('#pickBackup').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = '';
@@ -1210,13 +1475,16 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
     books = ((await store.all()) || []).map(b => newBook(b));
     const p = await store.get('prefs');
     if (p) {
-      prefs = { ...prefs, ...p, ui: { ...prefs.ui, ...(p.ui || {}) }, metas: p.metas || {} };
+      prefs = { ...prefs, ...p, ui: { ...prefs.ui, ...(p.ui || {}) }, metas: p.metas || {}, cfg: { ...CFG0, ...(p.cfg || {}) } };
+      if (prefs.cfg.abrirEm !== 'ultima') prefs.ui.modo = prefs.cfg.abrirEm;
       if (!p.v2) { prefs.ui.modo = 'estante'; prefs.ui.ordem = 'estante'; prefs.v2 = true; savePrefs(); }
     }
   } catch (e) {
     app.innerHTML = `<div class="note warn" style="margin-top:40px">Este navegador não permitiu guardar dados (${esc(e.message)}). Abra o app no Chrome, fora da janela anônima.</div>`;
     return;
   }
+  applyCfg();
+  if (/[?&]teste\b/.test(location.search)) window.__teste = { onCode, quickAdd };
   route();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
