@@ -1,5 +1,17 @@
-EX LIBRIS v3.0 — catálogo pessoal de livros
+EX LIBRIS v3.1 — catálogo pessoal de livros
 ============================================
+
+NOVIDADES DA v3.1
+- Textos das bases corrigidos: o que vem em CAIXA ALTA ou Com Todas As Iniciais Maiúsculas vira o padrão
+  das fichas brasileiras ("A SAGRADA FAMÍLIA" → "A sagrada família"; "KARL MARX" → "Karl Marx";
+  "BOITEMPO EDITORIAL" → "Boitempo Editorial"). Siglas (CLT, USP), séculos (XX) e nomes próprios conhecidos
+  (Brasil, Marx, Rio de Janeiro…) ficam com maiúscula. Também limpa espaços, pontuação e códigos estranhos.
+  Na primeira abertura, o app corrige os livros que já estavam em caixa alta. O que você digitou não é alterado.
+- Assuntos e categorias sempre em português: "History" → "História", "Political Science" → "Ciência política".
+  Termos em inglês sem tradução conhecida são descartados das sugestões.
+- Categoria e série no formulário: as opções agora aparecem como botões para tocar, no lugar da setinha
+  que no Android não abria nada.
+
 
 NOVIDADES DA v3
 1. "Já tenho este livro?" (ícone de código com ✓ no alto da Estante, ou em Adicionar).

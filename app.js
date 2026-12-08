@@ -151,6 +151,24 @@ function autoSeries(b) {
 }
 const serieTxt = b => b.serie ? b.serie + (b.volume ? `, v. ${b.volume}` : '') : '';
 
+/* corrige caixa alta e termos em inglês de um livro já cadastrado (não mexe no que já está em caixa normal) */
+function fixTexto(b) {
+  const T = window.Texto;
+  if (!T) return false;
+  const campos = ['titulo', 'subtitulo', 'autores', 'tradutores', 'editora', 'local', 'assuntos', 'categoria', 'serie'];
+  const antes = JSON.stringify(campos.map(k => b[k]));
+  const ex = [b.autores, b.tradutores];
+  for (const k of ['autores', 'tradutores']) if (T.emCaixaAlta(b[k])) b[k] = T.nomes(b[k]);
+  if (T.emCaixaAlta(b.titulo)) b.titulo = T.titulo(b.titulo, [b.autores, b.tradutores]);
+  if (T.emCaixaAlta(b.subtitulo)) b.subtitulo = T.titulo(b.subtitulo, ex).replace(/^./, c => c.toLocaleLowerCase('pt-BR'));
+  if (T.emCaixaAlta(b.serie)) b.serie = T.titulo(b.serie, ex);
+  if (T.emCaixaAlta(b.editora)) b.editora = T.editora(b.editora);
+  if (T.emCaixaAlta(b.local)) b.local = T.nome(b.local);
+  if (b.assuntos) b.assuntos = T.assuntos(b.assuntos);
+  if (b.categoria && T.ehIngles(b.categoria)) { const c = T.categoria(b.categoria); if (c) b.categoria = c; }
+  return JSON.stringify(campos.map(k => b[k])) !== antes;
+}
+
 /* ---------- filtros combinados ---------- */
 const tagsOf = b => String(b.tags || '').split(/\s*,\s*/).filter(Boolean);
 const uniq = arr => [...new Map(arr.filter(Boolean).map(x => [norm(x), x])).values()].sort((a, b) => coll.compare(a, b));
@@ -1384,7 +1402,9 @@ function viewEdit(src, existing) {
   }
   const back = existing ? '#livro-' + b.id : '#adicionar';
   const sugs = suggestCategory(b, catsInUse().map(c => c[0]));
-  const cats = [...new Set([...catsInUse().map(c => c[0]), ...sugs])];
+  const inUse = catsInUse().map(c => c[0]);
+  const catSugs = sugs.filter(x => !inUse.some(e => norm(e) === norm(x)));
+  const series = topN(books.map(x => x.serie), 8).map(x => x[0]);
   const autoCor = !b.cor;
   app.innerHTML = `<div class="head"><a class="iconbtn" href="${back}" aria-label="Voltar">${icon('back')}</a><h2>${existing ? 'Editar ficha' : 'Conferir e salvar'}</h2></div>
   ${note}
@@ -1401,16 +1421,16 @@ function viewEdit(src, existing) {
     <div class="two">${F('editora', 'Editora', b.editora)}${F('local', 'Local', b.local)}</div>
     <div class="three">${F('ano', 'Ano', b.ano, 'inputmode="numeric"')}${F('edicao', 'Edição', b.edicao)}${F('paginas', 'Páginas', b.paginas, 'inputmode="numeric"')}</div>
     ${F('idioma', 'Idioma', b.idioma)}
-    <div class="two">${F('serie', 'Série / coleção', b.serie, 'list="serList"')}${F('volume', 'Nº na série', b.volume, 'inputmode="numeric" placeholder="1, 2, III…"')}</div>
-    <datalist id="serList">${uniq(books.map(x => x.serie)).map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    <div class="two">${F('serie', 'Série / coleção', b.serie)}${F('volume', 'Nº na série', b.volume, 'inputmode="numeric" placeholder="1, 2, III…"')}</div>
+    ${series.length ? `<div class="catchips pickrow" data-for="serie" style="margin:-4px 0 14px">${series.map(c => `<button type="button" class="chip${c === b.serie ? ' on' : ''}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
     ${F('isbn', 'ISBN', b.isbn, 'inputmode="numeric"')}
     ${F('assuntos', 'Assuntos (separe com ;)', b.assuntos)}
     <div class="two">${F('cdd', 'CDD', b.cdd)}${F('cdu', 'CDU', b.cdu)}</div>
     ${T('sinopse', 'Sinopse', b.sinopse)}
   </section>
   <section class="card"><h3>Lugar na estante</h3>
-    ${F('categoria', 'Categoria', b.categoria, `list="catList" placeholder="${esc(sugs[0] ? 'Sugestão: ' + sugs[0] : 'Marxismo, Feminismo, Direito do trabalho…')}"`)}
-    <datalist id="catList">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    ${F('categoria', 'Categoria', b.categoria, `placeholder="Toque numa opção abaixo ou digite uma nova"`)}
+    ${inUse.length || catSugs.length ? `<div class="catchips pickrow" data-for="categoria" style="margin:-4px 0 16px">${inUse.map(c => `<button type="button" class="chip${c === b.categoria ? ' on' : ''}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}${catSugs.map(c => `<button type="button" class="chip sug${c === b.categoria ? ' on' : ''}" data-v="${esc(c)}">+ ${esc(c)}</button>`).join('')}</div>` : ''}
     ${F('entrada', 'Autor para ordenar (Sobrenome, Nome)', b.entrada, `placeholder="${esc(firstAuthor(b) ? headingName(firstAuthor(b)) : 'Ex.: Marx, Karl')}"`)}
     <div class="two">${F('estante', 'Onde fica', b.estante, 'placeholder="Sala, módulo 2"')}
       <label class="f"><span>Cor da lombada</span><input class="in" type="color" name="cor" value="${spineColor(b)}"></label></div>
@@ -1434,6 +1454,13 @@ function viewEdit(src, existing) {
   </form>`;
 
   if ($('#toFicha')) $('#toFicha').onclick = () => { draft = b; go('ficha'); };
+  // escolha por toque (no lugar da lista do navegador, que no Android quase nunca abre)
+  $$('.pickrow').forEach(row => {
+    const inp = $(`[name="${row.dataset.for}"]`);
+    const sync = () => $$('.chip', row).forEach(c => c.classList.toggle('on', norm(c.dataset.v) === norm(inp.value)));
+    row.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; inp.value = norm(inp.value) === norm(c.dataset.v) ? '' : c.dataset.v; sync(); });
+    inp.addEventListener('input', sync);
+  });
   if (tituloRuim) setTimeout(() => { const t = $('[name=titulo]'); if (t) t.focus(); }, 300);
   const refresh = () => { $('#cvPrev').innerHTML = cover(b); $('#cvDel').classList.toggle('hide', !(b.capa || b.capaUrl)); };
   $('#cvFind').onclick = async () => {
@@ -1846,7 +1873,7 @@ function viewSettings() {
     <p class="small mute" style="margin-top:0">Remove de uma vez todos os ${books.length} livros deste aparelho, com comentários, citações e fotos. Os ajustes continuam.</p>
     <button class="btn danger wide" id="wipe"${books.length ? '' : ' disabled'} style="margin-bottom:14px">${icon('trash')}Apagar todo o catálogo</button>
   </section>
-  <p class="small mute" style="text-align:center">Ex Libris v3.0</p>`;
+  <p class="small mute" style="text-align:center">Ex Libris v3.1</p>`;
   $$('[data-cfg]').forEach(el => el.onchange = () => {
     const k = el.dataset.cfg;
     prefs.cfg = { ...cfg(), [k]: el.type === 'checkbox' ? el.checked : el.value };
@@ -2014,6 +2041,7 @@ async function restoreData(data, mode) {
   for (const raw of data.books) {
     if (!raw || typeof raw !== 'object' || !raw.id) continue;
     const b = newBook(raw);
+    fixTexto(b);
     autoSeries(b);
     const cur = books.find(x => x.id === b.id);
     if (cur && cur.atualizado >= b.atualizado) continue;
@@ -2134,6 +2162,11 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
   } catch (e) {
     app.innerHTML = `<div class="note warn" style="margin-top:40px">Este navegador não permitiu guardar dados (${esc(e.message)}). Abra o app no Chrome, fora da janela anônima.</div>`;
     return;
+  }
+  if (!prefs.textoV31 && window.Texto) {
+    const mudou = books.filter(fixTexto);
+    if (mudou.length) { await store.putMany(mudou); setTimeout(() => toast(`Corrigi maiúsculas e traduzi categorias em ${mudou.length} ${mudou.length === 1 ? 'livro' : 'livros'}.`, 4500), 1200); }
+    prefs.textoV31 = true; savePrefs();
   }
   if (!prefs.seriesV3) {
     const mudou = books.filter(b => autoSeries(b));

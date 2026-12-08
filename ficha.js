@@ -111,7 +111,8 @@
     });
     if (!used.length) return null;
     out.fonte = used.join(' + ');
-    return out;
+    // caixa alta, Title Case, assuntos em inglês → padrão brasileiro
+    return root.Texto ? { ...root.Texto.normalizar(out), fonte: out.fonte } : out;
   }
 
   /* ---------- Leitura da ficha catalográfica (texto vindo do OCR) ---------- */

@@ -171,8 +171,11 @@
     for (const c of existing) if (c && hay.includes(norm(c))) push(c);
     if (b.cdu) push(longest(CDU, b.cdu.replace(/\s/g, '')));
     if (b.cdd) push(longest(CDD, b.cdd.replace(/\s/g, '')));
-    (b.assuntos || '').split(/\s*;\s*/).slice(0, 3).forEach(a => push(a.replace(/\s+-\s+.*$/, '').replace(/^./, m => m.toUpperCase())));
-    return out.slice(0, 6);
+    (b.assuntos || '').split(/\s*;\s*/).slice(0, 4).forEach(a => push(a.replace(/\s+-\s+.*$/, '').replace(/^./, m => m.toUpperCase())));
+    if (!root.Texto) return out.slice(0, 6);
+    const pt = [];
+    for (const x of out) { const t = root.Texto.categoria(x); if (t && !pt.some(y => norm(y) === norm(t))) pt.push(t); }
+    return pt.slice(0, 6);
   }
 
   Object.assign(root, { Covers: { candidates, verify, best, probe, color, isbn10 }, suggestCategory: suggest });

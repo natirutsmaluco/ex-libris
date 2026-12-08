@@ -1,6 +1,6 @@
 /* Ex Libris v2 — funciona offline: app em cache; bases de ISBN sempre pela rede */
-const V = 'exlibris-v9';
-const SHELL = ['./', './index.html', './app.js', './ficha.js', './covers.js', './xlsx.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const V = 'exlibris-v10';
+const SHELL = ['./', './index.html', './app.js', './texto.js', './ficha.js', './covers.js', './xlsx.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const IMG = /m\.media-amazon\.com|covers\.openlibrary\.org|archive\.org|books\.google|googleusercontent\.com|brasilapi|mercadoeditorial/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
