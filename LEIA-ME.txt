@@ -1,5 +1,63 @@
-EX LIBRIS v2.3 — catálogo pessoal de livros
+EX LIBRIS v3.0 — catálogo pessoal de livros
 ============================================
+
+NOVIDADES DA v3
+1. "Já tenho este livro?" (ícone de código com ✓ no alto da Estante, ou em Adicionar).
+   Aponte para o código em livraria ou sebo: o app diz se você já tem, onde está, se tem outra edição
+   da mesma obra, ou se não tem. Nada é cadastrado sem você pedir.
+2. Estante física (Ajustes > Estante física): informe módulos, prateleiras e a largura útil.
+   O app distribui os livros na ordem da arrumação e diz "Módulo 2 · prateleira 3 · 14º livro".
+   A vista Estante passa a desenhar a sua estante real, módulo por módulo; a busca destaca a lombada.
+   Leituras > Mapa da estante mostra cada prateleira (de qual autor a qual autor) e exporta o mapa no Excel.
+   A espessura de cada livro é estimada pelo número de páginas, então a divisão é aproximada.
+3. Edição em lote: botão "Selecionar" (ou segure um livro na Lista/Capas). Mude categoria, situação,
+   série, tag, lugar, formato, favoritos ou exclua vários de uma vez.
+4. Pendências: em Leituras, "Resolver agora, um por um" abre cada livro sem título, categoria ou capa,
+   mostrando só o que falta, com "Salvar e próximo".
+5. Backup no Google Drive (Ajustes): veja o passo a passo abaixo.
+7. Empréstimos com lembrete: aviso na estante depois de 30 dias (ajustável) e botão que abre o WhatsApp
+   com a mensagem pronta. Dá para anotar o WhatsApp de quem pegou.
+8. Busca e navegação: filtros combinados (autor, editora, série, tag, formato, nota, ano), índice A–Z
+   na lateral da Lista e das Capas (ordem por título ou autor) e desempenho para milhares de livros.
++  Séries e coleções preenchidas sozinhas quando o título indica ("O capital: Livro II" → série
+   "O capital", nº 2), quando a ficha catalográfica traz "(Coleção X ; 3)" ou quando a Open Library tem
+   a informação. Na primeira abertura da v3, o app preenche os livros que você já tem. A estante ordena
+   os volumes pela numeração (I, II, III ou 1, 2, 3).
+
+BACKUP NO GOOGLE DRIVE — CONFIGURAÇÃO (uma vez só, uns 10 minutos, no computador)
+O app guarda o backup no seu próprio Drive. Para o Google deixar, é preciso criar um "ID de cliente",
+que identifica o Ex Libris para o Google. É gratuito.
+1. Entre em https://console.cloud.google.com com a sua conta Google.
+2. No alto, clique em "Selecionar projeto" > "Novo projeto". Nome: Ex Libris. Clique em Criar e entre nele.
+3. Menu > "APIs e serviços" > "Biblioteca". Procure "Google Drive API" e clique em Ativar.
+4. Menu > "APIs e serviços" > "Tela de permissão OAuth" (às vezes aparece como "Google Auth Platform").
+   Tipo de usuário: Externo. Nome do app: Ex Libris. E-mails de suporte e do desenvolvedor: o seu. Salve.
+   Em "Público" (ou "Usuários de teste"), adicione o seu próprio e-mail.
+5. Menu > "APIs e serviços" > "Credenciais" (ou "Clientes") > "Criar credenciais" > "ID do cliente OAuth".
+   Tipo: Aplicativo da Web. Nome: Ex Libris.
+   Em "Origens JavaScript autorizadas", adicione: https://renanlira-adv.github.io
+   Clique em Criar.
+6. Copie o "ID do cliente" (termina em .apps.googleusercontent.com).
+7. No app: Ajustes > Backup no Google Drive > cole o ID > "Conectar e fazer o primeiro backup".
+   O Google vai avisar "O Google não verificou este app": é normal para um app pessoal. Toque em
+   Continuar e permita o acesso. O app só enxerga o arquivo que ele mesmo cria ("Ex Libris - backup.json").
+Depois disso, o backup é feito sozinho quando o app sai da tela e houve mudanças. Por segurança, o Google
+libera o acesso por cerca de uma hora de cada vez; quando expira, aparece "Sincronizar agora" na estante
+e basta um toque.
+
+
+NOVIDADES DA v2.4
+- Cadastro em massa: "Digitar ISBN" abre uma janelinha no próprio leitor. O livro entra na mesma leva, sem trocar de tela.
+- Filtro "Sem categoria": aparece logo depois de "Todos" nos filtros e também na lista de categorias.
+- Título obrigatório e de verdade: quando as bases não trazem o título (ou trazem só o código), o app pede o título
+  na hora. Na leva, abre uma janelinha. No cadastro avulso, o campo fica destacado e o app não salva com o código
+  no lugar do nome. Livros antigos com título "ISBN 978…" aparecem em "Incompletos".
+
+
+NOVIDADE DA v2.3.1
+- Atualização automática: o app confere se há versão nova toda vez que é aberto ou volta para a tela.
+  Quando encontra, recarrega sozinho e avisa "App atualizado". A versão aparece no fim da tela de Ajustes.
+
 
 NOVIDADES DA v2.3
 - Ajustes (engrenagem no alto da tela): tema claro/escuro/automático, texto maior, reduzir animações, vibração,

@@ -74,11 +74,17 @@
     openlibrary: {
       label: 'Open Library',
       async get(isbn) {
-        const d = await fetchJSON(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);
+        const [d, det] = await Promise.all([
+          fetchJSON(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`),
+          fetchJSON(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=details`).catch(() => null)
+        ]);
         const v = d['ISBN:' + isbn];
         if (!v) throw new Error('não encontrado');
         const ddc = v.classifications && v.classifications.dewey_decimal_class;
+        const ser = det && det['ISBN:' + isbn] && det['ISBN:' + isbn].details && (det['ISBN:' + isbn].details.series || [])[0];
+        const sm = ser ? String(ser).match(/^(.*?)(?:\s*[;,]\s*(?:v\.|vol\.?|n\.?|nº|no\.)?\s*(\d+))?\s*$/i) : null;
         return {
+          serie: sm ? sm[1].replace(/^\(|\)$/g, '').trim() : '', volume: sm && sm[2] ? sm[2] : '',
           titulo: v.title, subtitulo: v.subtitle, autores: join((v.authors || []).map(a => a.name)),
           editora: join((v.publishers || []).map(p => p.name)), local: join((v.publish_places || []).map(p => p.name)),
           ano: ((v.publish_date || '').match(/\d{4}/) || [''])[0], paginas: v.number_of_pages || '',
@@ -159,6 +165,11 @@
       if (auth && auth.length < 120) out.autores = auth;
     } else if (rest) {
       out.titulo = rest.split(/\.\s/)[0].slice(0, 160).trim();
+    }
+
+    // série / coleção: "(Coleção Primeiros passos ; 23)" ou "(Série Clássicos ; v. 2)"
+    if ((m = flat.match(/\(\s*((?:Cole[cç][aã]o|S[ée]rie|Biblioteca|Cl[áa]ssicos|Os pensadores|Pensamento)[^;()]{1,60}?)\s*(?:;\s*(?:v\.|vol\.?|n\.?|n[º°o]\.?)?\s*(\d{1,3}))?\s*\)/i))) {
+      out.serie = m[1].trim(); if (m[2]) out.volume = m[2];
     }
 
     // local : editora, ano
