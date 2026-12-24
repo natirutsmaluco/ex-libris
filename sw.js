@@ -1,10 +1,11 @@
 /* Ex Libris v2 — funciona offline: app em cache; bases de ISBN sempre pela rede */
-const V = 'exlibris-v10';
+const V = 'exlibris-v11';
 const SHELL = ['./', './index.html', './app.js', './texto.js', './ficha.js', './covers.js', './xlsx.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const IMG = /m\.media-amazon\.com|covers\.openlibrary\.org|archive\.org|books\.google|googleusercontent\.com|brasilapi|mercadoeditorial/;
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+// outros apps publicados no mesmo endereço dividem este armazenamento: aqui só saem as cópias antigas do Ex Libris
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'exlibris-capas').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('exlibris-') && k !== V && k !== 'exlibris-capas').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;

@@ -1,5 +1,9 @@
-EX LIBRIS v3.1 — catálogo pessoal de livros
-============================================
+EX LIBRIS v3.1.1 — catálogo pessoal de livros
+==============================================
+
+CORREÇÃO DA v3.1.1
+- Uma versão nova apaga do aparelho só as cópias antigas do próprio Ex Libris. Antes, apagava também
+  as de outros apps publicados no mesmo endereço.
 
 NOVIDADES DA v3.1
 - Textos das bases corrigidos: o que vem em CAIXA ALTA ou Com Todas As Iniciais Maiúsculas vira o padrão

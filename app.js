@@ -1873,7 +1873,7 @@ function viewSettings() {
     <p class="small mute" style="margin-top:0">Remove de uma vez todos os ${books.length} livros deste aparelho, com comentários, citações e fotos. Os ajustes continuam.</p>
     <button class="btn danger wide" id="wipe"${books.length ? '' : ' disabled'} style="margin-bottom:14px">${icon('trash')}Apagar todo o catálogo</button>
   </section>
-  <p class="small mute" style="text-align:center">Ex Libris v3.1</p>`;
+  <p class="small mute" style="text-align:center">Ex Libris v3.1.1</p>`;
   $$('[data-cfg]').forEach(el => el.onchange = () => {
     const k = el.dataset.cfg;
     prefs.cfg = { ...cfg(), [k]: el.type === 'checkbox' ? el.checked : el.value };
