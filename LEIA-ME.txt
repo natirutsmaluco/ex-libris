@@ -1,5 +1,12 @@
-EX LIBRIS v3.1.1 — catálogo pessoal de livros
-==============================================
+EX LIBRIS v3.2 — catálogo pessoal de livros
+============================================
+
+NOVIDADES DA v3.2
+- Backup no Drive protegido: se já houver um backup e este aparelho ainda não estiver ligado a ele (celular novo,
+  catálogo apagado), o app pergunta antes de gravar e oferece trazer os livros do Drive. Antes, gravava por cima.
+- A busca também procura nas citações, nos comentários e na sinopse. Na Lista, aparece o trecho encontrado.
+- Mensagem de empréstimo no WhatsApp corrigida: "Obrigado!".
+
 
 CORREÇÃO DA v3.1.1
 - Uma versão nova apaga do aparelho só as cópias antigas do próprio Ex Libris. Antes, apagava também
@@ -54,7 +61,7 @@ que identifica o Ex Libris para o Google. É gratuito.
    Em "Origens JavaScript autorizadas", adicione: https://SEU-USUARIO.github.io
    Clique em Criar.
 6. Copie o "ID do cliente" (termina em .apps.googleusercontent.com).
-7. No app: Ajustes > Backup no Google Drive > cole o ID > "Conectar e fazer o primeiro backup".
+7. No app: Ajustes > Backup no Google Drive > cole o ID > "Conectar ao Google Drive".
    O Google vai avisar "O Google não verificou este app": é normal para um app pessoal. Toque em
    Continuar e permita o acesso. O app só enxerga o arquivo que ele mesmo cria ("Ex Libris - backup.json").
 Depois disso, o backup é feito sozinho quando o app sai da tela e houve mudanças. Por segurança, o Google

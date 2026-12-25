@@ -220,7 +220,7 @@ const diasDesde = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
 const atrasados = () => { const n = +cfg().lembreteEmprestimo; return n ? books.filter(b => b.emprestadoPara && b.emprestadoEm && diasDesde(b.emprestadoEm) >= n) : []; };
 function waLink(b) {
   const nome = String(b.emprestadoPara || '').trim().split(/\s+/)[0];
-  const msg = `Oi, ${nome}! Tudo bem? Lembrei do livro “${b.titulo}”, que te emprestei${b.emprestadoEm ? ' em ' + fmtDate(b.emprestadoEm) : ''}. Quando puder, me devolve? Obrigada!`;
+  const msg = `Oi, ${nome}! Tudo bem? Lembrei do livro “${b.titulo}”, que te emprestei${b.emprestadoEm ? ' em ' + fmtDate(b.emprestadoEm) : ''}. Quando puder, me devolve? Obrigado!`;
   let fone = String(b.emprestadoFone || '').replace(/\D/g, '');
   if (fone.length === 10 || fone.length === 11) fone = '55' + fone;
   return `https://wa.me/${fone}?text=${encodeURIComponent(msg)}`;
@@ -363,17 +363,44 @@ function route() {
 }
 window.addEventListener('hashchange', () => { if ($('#results')) libScroll = window.scrollY; route(); });
 
+/* ---------- busca nas anotações ---------- */
+const notasDe = b => [...(b.citacoes || []).map(q => ['Citação' + (q.pagina ? ', p. ' + q.pagina : ''), q.texto]), ['Comentário', b.comentarios], ['Sinopse', b.sinopse]].filter(x => x[1]);
+const notasCache = new Map(); // texto já normalizado, refeito só quando o livro muda
+function notasNorm(b) {
+  const c = notasCache.get(b.id);
+  if (c && c.em === b.atualizado) return c.t;
+  const t = norm(notasDe(b).map(x => x[1]).join(' '));
+  notasCache.set(b.id, { em: b.atualizado, t });
+  return t;
+}
+const catalogoNorm = b => norm([b.titulo, b.subtitulo, b.autores, entradaDe(b), b.tradutores, b.editora, b.isbn, b.tags, b.assuntos, b.serie, b.estante, b.categoria, b.emprestadoPara].join(' '));
+const termosBusca = () => norm(prefs.ui.q).split(/\s+/).filter(Boolean);
+/* quando o termo só aparece nas anotações, mostra o pedaço do texto em que ele está */
+function achadoHTML(b, terms) {
+  if (!terms.length) return '';
+  const cat = catalogoNorm(b), t = terms.find(x => !cat.includes(x));
+  if (!t) return '';
+  for (const [onde, texto] of notasDe(b)) {
+    const cs = [...String(texto).normalize('NFC').replace(/\s+/g, ' ')];
+    const i = cs.map(c => c.normalize('NFD').charAt(0).toLowerCase()).join('').indexOf(t);
+    if (i < 0) continue;
+    const de = Math.max(0, i - 40), ate = Math.min(cs.length, i + t.length + 60), p = (x, y) => esc(cs.slice(x, y).join(''));
+    return `<div class="ba achado" style="white-space:normal"><b>${esc(onde)}:</b> ${de ? '…' : ''}${p(de, i)}<mark>${p(i, i + t.length)}</mark>${p(i + t.length, ate)}${ate < cs.length ? '…' : ''}</div>`;
+  }
+  return '';
+}
+
 /* ---------- estante: filtros e ordem ---------- */
 function filtered() {
   const ui = prefs.ui;
   const F = FILTERS.find(f => f.k === ui.filtro) || FILTERS[0];
-  const terms = norm(ui.q).split(/\s+/).filter(Boolean);
+  const terms = termosBusca();
   const list = books.filter(b => {
     if (!F.f(b)) return false;
     if (ui.cat === '__sem' ? !!b.categoria : ui.cat && (b.categoria || '') !== ui.cat) return false;
     if (!fxPass(b)) return false;
     if (!terms.length) return true;
-    const hay = norm([b.titulo, b.subtitulo, b.autores, entradaDe(b), b.tradutores, b.editora, b.isbn, b.tags, b.assuntos, b.serie, b.estante, b.categoria, b.emprestadoPara].join(' '));
+    const hay = catalogoNorm(b) + ' ' + notasNorm(b);
     return terms.every(t => hay.includes(t));
   });
   const by = {
@@ -612,10 +639,10 @@ function renderResults() {
   const letterOf = b => { const k = (prefs.ui.ordem === 'titulo' ? titleKey(b) : norm(entradaDe(b)) || titleKey(b)).charAt(0).toUpperCase(); return /[A-Z]/.test(k) ? k : '#'; };
   const seen = new Set();
   const azAttr = b => { if (!az) return ''; const l = letterOf(b); if (seen.has(l)) return ''; seen.add(l); return ` data-az="${l}"`; };
-  const loc = locations();
+  const loc = locations(), terms = termosBusca();
   let n = 0;
   box.innerHTML = groups.map(g => (g.c ? `<h3 class="cathead">${esc(g.c)} <span>${g.items.length}</span></h3>` : '') + (mode === 'lista'
-    ? `<div class="list">${g.items.map(b => `<a class="lrow${sel.has(b.id) ? ' picked' : ''}" href="#livro-${b.id}" data-pick="${b.id}"${azAttr(b)}><span class="n">${grouped ? ++n : ''}</span>${cover(b)}<div><div class="bt">${esc(b.titulo || 'Sem título')}</div><div class="ba">${esc(entradaDe(b) || b.autores)}${b.ano ? ' · ' + esc(b.ano) : ''}${serieTxt(b) ? ' · ' + esc(serieTxt(b)) : ''}</div>${loc && loc.has(b.id) ? `<div class="ba loc">${icon('pin')}${esc(locText(loc.get(b.id), true))}</div>` : ''}${statusLine(b)}</div><span class="stars-s">${b.nota ? '★'.repeat(b.nota) : ''}</span></a>`).join('')}</div>`
+    ? `<div class="list">${g.items.map(b => `<a class="lrow${sel.has(b.id) ? ' picked' : ''}" href="#livro-${b.id}" data-pick="${b.id}"${azAttr(b)}><span class="n">${grouped ? ++n : ''}</span>${cover(b)}<div><div class="bt">${esc(b.titulo || 'Sem título')}</div><div class="ba">${esc(entradaDe(b) || b.autores)}${b.ano ? ' · ' + esc(b.ano) : ''}${serieTxt(b) ? ' · ' + esc(serieTxt(b)) : ''}</div>${loc && loc.has(b.id) ? `<div class="ba loc">${icon('pin')}${esc(locText(loc.get(b.id), true))}</div>` : ''}${achadoHTML(b, terms)}${statusLine(b)}</div><span class="stars-s">${b.nota ? '★'.repeat(b.nota) : ''}</span></a>`).join('')}</div>`
     : `<div class="grid">${g.items.map(b => `<a class="book${sel.has(b.id) ? ' picked' : ''}" href="#livro-${b.id}" data-pick="${b.id}"${azAttr(b)}>${cover(b)}<div class="bt">${esc(b.titulo || 'Sem título')}</div><div class="ba">${esc(firstAuthor(b))}</div>${statusLine(b, true)}</a>`).join('')}</div>`)).join('');
   if (az && seen.size > 3) buildAZ([...seen]);
   list.slice(0, 400).forEach(wantColor);
@@ -1855,7 +1882,7 @@ function viewSettings() {
     <label class="f"><span>ID do cliente Google (OAuth)</span><input class="in" id="drvCid" value="${esc(drv().clientId)}" placeholder="0000-xxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false" style="font-size:14px"></label>
     ${row('Backup automático', 'Depois de mudanças, quando o app sai da tela. Uma vez por sessão o Google pode pedir para confirmar a conta.', `<input type="checkbox" class="sw" id="drvAuto"${drv().auto ? ' checked' : ''} aria-label="Backup automático no Drive">`)}
     <p class="small" id="drvSt" style="margin:10px 0">${drv().last ? `Último backup no Drive: ${fmtDate(isoOf(drv().last))}, ${new Date(drv().last).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.` : 'Ainda não conectado.'}</p>
-    <div class="btns" style="flex-direction:column;margin-bottom:14px"><button class="btn ink wide" id="drvNow">${icon('cloud')}${drv().last ? 'Fazer backup no Drive agora' : 'Conectar e fazer o primeiro backup'}</button><button class="btn wide" id="drvRest">${icon('up')}Restaurar do Drive</button></div>
+    <div class="btns" style="flex-direction:column;margin-bottom:14px"><button class="btn ink wide" id="drvNow">${icon('cloud')}${drv().last ? 'Fazer backup no Drive agora' : 'Conectar ao Google Drive'}</button><button class="btn wide" id="drvRest">${icon('up')}Restaurar do Drive</button></div>
   </section>
   <section class="card"><h3>Seus dados</h3>
     <p class="small mute" style="margin-top:0">Os livros ficam guardados só neste aparelho. O backup restaura tudo, inclusive comentários, citações e fotos de capa.
@@ -1873,7 +1900,7 @@ function viewSettings() {
     <p class="small mute" style="margin-top:0">Remove de uma vez todos os ${books.length} livros deste aparelho, com comentários, citações e fotos. Os ajustes continuam.</p>
     <button class="btn danger wide" id="wipe"${books.length ? '' : ' disabled'} style="margin-bottom:14px">${icon('trash')}Apagar todo o catálogo</button>
   </section>
-  <p class="small mute" style="text-align:center">Ex Libris v3.1.1</p>`;
+  <p class="small mute" style="text-align:center">Ex Libris v3.2</p>`;
   $$('[data-cfg]').forEach(el => el.onchange = () => {
     const k = el.dataset.cfg;
     prefs.cfg = { ...cfg(), [k]: el.type === 'checkbox' ? el.checked : el.value };
@@ -1900,7 +1927,8 @@ function viewSettings() {
   $('#drvAuto').onchange = e => { prefs.drive = { ...drv(), auto: e.target.checked }; savePrefs(); };
   $('#drvNow').onclick = async () => {
     const st = $('#drvSt'); st.textContent = 'Conectando ao Google Drive…';
-    try { await driveBackup(true); st.textContent = `Backup salvo no Drive agora (${books.length} livros).`; toast('Backup salvo no Google Drive.'); }
+    const antes = books.length;
+    try { await driveBackup(true); if (books.length !== antes) viewSettings(); $('#drvSt').textContent = `Backup salvo no Drive agora (${books.length} livros).`; toast('Backup salvo no Google Drive.'); }
     catch (e) { st.textContent = 'Não deu certo: ' + e.message; }
   };
   $('#drvRest').onclick = async () => {
@@ -1912,6 +1940,7 @@ function viewSettings() {
         [['merge', 'Juntar com a estante atual', 'pri'], ['replace', 'Substituir tudo pelo backup'], ['cancel', 'Cancelar', 'ghost']]) : 'replace';
       if (k === 'cancel') { st.textContent = 'Restauração cancelada.'; return; }
       const n = await restoreData(data, k);
+      prefs.drive = { ...drv(), fileId: data._id }; driveDirty = true; savePrefs(); // este aparelho passa a cuidar deste backup
       st.textContent = `${n} livros restaurados do Drive.`; toast(`${n} livros restaurados do Drive.`);
     } catch (e) { st.textContent = 'Não deu certo: ' + e.message; }
   };
@@ -1947,6 +1976,8 @@ async function wipeAll() {
   if (!ok) return;
   await store.clear();
   books = [];
+  // solta o backup do Drive: o próximo envio pergunta antes de gravar por cima dele
+  prefs.drive = { ...drv(), fileId: '', last: 0 }; driveDirty = false; savePrefs();
   if (window.caches) caches.delete('exlibris-capas').catch(() => {});
   libScroll = 0;
   toast('Catálogo apagado.');
@@ -2104,13 +2135,39 @@ async function driveFind(tok) {
   const j = await r.json();
   return j.files && j.files[0] ? j.files[0].id : '';
 }
+async function driveRead(tok, id) {
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`, { headers: { Authorization: 'Bearer ' + tok } });
+  if (!r.ok) throw new Error('Drive respondeu ' + r.status);
+  return r.json();
+}
+// Já existe um backup no Drive e este aparelho nunca gravou nem restaurou esse arquivo (celular novo, catálogo apagado…):
+// nunca grava por cima sem perguntar. Devolve true quando juntou os livros do Drive com os daqui.
+async function driveConfirm(tok, id, interactive) {
+  if (!interactive) throw new Error('confirme o backup em Ajustes.');
+  let data = null;
+  try { data = await driveRead(tok, id); } catch (e) { if (!(e instanceof SyntaxError)) throw e; }
+  const n = data && Array.isArray(data.books) ? data.books.length : -1;
+  if (n === 0) return false;
+  if (n < 0 && !books.length) throw new Error('há um arquivo de backup no Drive que não consegui ler, e não gravei nada por cima dele.');
+  const k = await ask(n > 0
+    ? `<h3>Já há um backup no Drive, com ${n} ${n === 1 ? 'livro' : 'livros'}</h3><p>${data.exportadoEm ? `Ele é de ${fmtDate(isoOf(Date.parse(data.exportadoEm)))}. ` : ''}Neste aparelho há ${books.length}. Trazer os livros do Drive mantém a versão mais recente de cada um.</p>`
+    : `<h3>O backup que está no Drive não pôde ser lido</h3><p>Substituir pelos ${books.length} livros deste aparelho?</p>`,
+    [...(n > 0 ? [['juntar', books.length ? 'Juntar com os livros daqui' : 'Trazer os livros do Drive', 'pri']] : []),
+      ...(books.length ? [['trocar', 'Substituir pelo que está neste aparelho']] : []), ['cancel', 'Cancelar', 'ghost']]);
+  if (k === 'cancel') throw new Error('você cancelou, e o backup do Drive continua como estava.');
+  if (k !== 'juntar') return false;
+  await restoreData(data, 'merge');
+  return true;
+}
 async function driveBackup(interactive) {
   if (drvBusy) return;
   drvBusy = true;
+  let juntou = false;
   try {
     const tok = await driveToken(interactive);
     const d = drv();
-    let id = d.fileId || await driveFind(tok);
+    let id = d.fileId;
+    if (!id) { id = await driveFind(tok); if (id) juntou = await driveConfirm(tok, id, interactive); }
     const bd = 'exlibris' + Date.now();
     const meta = id ? { name: DRV_NAME } : { name: DRV_NAME, mimeType: 'application/json', description: 'Backup do app Ex Libris (catálogo de livros).' };
     const body = `--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(backupData())}\r\n--${bd}--`;
@@ -2124,14 +2181,15 @@ async function driveBackup(interactive) {
     driveDirty = false;
     savePrefs();
   } finally { drvBusy = false; }
+  if (juntou && $('#results, .empty')) route();
 }
 async function driveRestore() {
   const tok = await driveToken(true);
   const id = drv().fileId || await driveFind(tok);
   if (!id) throw new Error('não achei nenhum backup do Ex Libris neste Drive.');
-  const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`, { headers: { Authorization: 'Bearer ' + tok } });
-  if (!r.ok) throw new Error('Drive respondeu ' + r.status);
-  return r.json();
+  const data = await driveRead(tok, id);
+  if (data) data._id = id;
+  return data;
 }
 function driveNagHTML() {
   const d = drv();
